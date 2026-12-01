@@ -1,0 +1,30 @@
+#MP Macro SetText0 ;label, text
+ #MP If #0# == 1 ;then the label and text are the same
+	u8 #mp%s#1#[sizeof(#mp%s#1#)-1u];
+ #MP Else
+	u8 #mp%s#1#[sizeof(#mp%s#2#)-1u];
+ #MP Endif
+#MP Endm
+
+#MP Macro SetText1 ; , text
+ #MP If #0# == 1 ;then the label and text are the same
+	"#mp%s#1#",
+ #MP Else
+	"#mp%s#2#",
+ #MP Endif
+#MP Endm
+
+
+#MP For pass = 0, 1
+{
+	#MP Expand SetText%dpass( #@foo#)
+	#MP Expand SetText%dpass(#@a2#, #@bar#)
+#MP If pass == 0
+} =
+#MP Else
+};
+#MP Endif
+#MP Endfor
+
+
+

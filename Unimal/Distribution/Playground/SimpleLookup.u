@@ -1,0 +1,35 @@
+#MP Macro ObjDef
+	#MP Ifdef Offset
+	#MP Else 
+		#MP Set Offset = 0
+	#MP Endif
+	#MP Set Offset=Offset+1
+	#MP Set #3#%u#1#=Offset
+	{#mp%u#1#, #mp%s#2#},
+#MP Endm 
+
+//This is the table definition
+const struct mystruct[] = {
+	#MP Expand ObjDef (9, #@myob##1#, Entry)
+	#MP Expand ObjDef (11, #@yourob##2#, Entry)
+	#MP Expand ObjDef(24, #@ourob##3#, Entry)
+	#MP Expand ObjDef(27, #@theirob##4#, Entry)
+};
+
+//This is the lookup table
+const unsigned short mylookup[] = {
+#MPFor i = 0, 31
+	#MPIfdef Entry%ui
+		#mp%uEntry%ui,
+	#MPElse
+		0,
+	#MPEndif
+#MPEnd
+};
+
+//This is an access method
+unsigned short myaccess(unsigned short key)
+{
+	if (key>sizeof(mylookup)/sizeof(mylookup[0]) return 0;
+	return mylookup[key];
+}

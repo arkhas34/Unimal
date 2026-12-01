@@ -1,0 +1,17 @@
+line #mp%uuAutoLine #mp%suAutoLine
+line #mp%uuAutoLine #mp%suAutoLine
+line #mp%uuAutoLine #mp%suAutoLine
+line #mp%uuAutoLine #mp%suAutoLine
+#MP Macro Foo
+#MP
+#line #mp%uuAutoLine "#mp%suAutoLine" #mp%s#1#
+##lineout #mp%uuAutoLineOut "#mp%suAutoLineOut" #mp%s#1#
+#MP Endm
+
+#MP ;If 1
+abcdefgh
+#MP ;Endif
+#MP ;If 1
+abcdefgh 2
+#MP ;Endif
+ ?!+=Last line #mp%uuAutoLine of dummy.txt

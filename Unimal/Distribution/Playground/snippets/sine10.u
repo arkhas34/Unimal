@@ -1,0 +1,7 @@
+const int sinewave[] = {
+#MP For n=0, 6
+#MP     val = Usin(10000, 1, n, 2*6)
+    #mp%dval,
+#MP Endfor
+};
+

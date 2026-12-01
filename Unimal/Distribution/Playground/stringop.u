@@ -1,0 +1,46 @@
+#MP Setstr s = {uSubstr, #@qwertyuiop#, 1, 4}
+#mp%ss
+#MP Setstr s = {uSubstr, #@qwertyuiop#, 1, 400}
+#mp%ss
+#MP Setstr s = {uSubstr, #@qwertyuiop#, 4, 1}
+#mp%ss
+#MP Setstr s = {uSubstr, #@qwertyuiop#, 400, 1}
+#mp%ss
+#MP Setstr s = {uSubstr, #@qwertyuiop#, 400, 500}
+.#mp%ss.
+
+#MP Setstr s = #@qwertyuiop#
+#MP Setstr s1 = {uSplit, s, #@ty#, #@tyu#}
+Segment is #mp%ss1
+Best-match string is #mp%duSplit
+Remainder is at #mp%ds
+#MP Setstr r = {uSubstr, s, s, 1000}
+Its value is #mp%sr.
+
+#MP Setstr S = #@C:/MacroExpressions/Unimal\Distr##ibution/Playground\#
+Splitting the path "#mp%sS"
+#MP Setstr backslash = #@\#
+#MP Set count = 0
+#MP For done=0,0
+#MP Setstr S%dcount = {uSplit, S, #@/#, #@\#}
+Segment: "#mp%sS%dcount"; next start is at position #mp%dS
+#MP If uSplit >= 0
+#MP     Set done = -1 ;match found: continue the loop
+#MP Endif
+#MP Setstr S = {uSubstr, S, S, 10000}
+#MP Set count = count+1
+#MP Endfor
+Split in #mp%dcount
+Join without separator
+#MP Setstr test = {uJoin, S0, S1, S2}
+    #mp%stest
+Join with separator
+#MP Setstr uJoin = #@???#
+#MP Setstr test = {uJoin, S0, S1, S2}
+    #mp%stest
+Join with empty separator
+#MP Setstr uJoin = #@#
+#MP Setstr test = {uJoin, S0, S1, S2}
+    #mp%stest
+
+

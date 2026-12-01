@@ -1,0 +1,24 @@
+#MP Setstr s = """Quoted"" string #"
+#MP Setstr t = #@##Unimal## string "#
+s: #mp%ss
+t: #mp%st
+#MP Macro foo
+In macro "foo"
+#MP Endm
+#MP Expand foo()
+#MP Setstr foo = "bar"
+#MP Setstr bar = "foo"
+#MP Expand foo()
+#MP 
+#MP Setstr s = %nfoo
+s: #mp%ss
+#MP Setstr s = foo
+s: #mp%ss
+#MP Setstr s = {%nfoo}
+s: #mp%ss
+#MP Undef foo {STR}
+#MP Expand foo()
+#MP Expand bar()
+#MP Undef foo {MAC}
+#MP Expand bar()
+#MP Expand foo()

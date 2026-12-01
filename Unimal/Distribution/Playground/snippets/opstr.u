@@ -1,0 +1,5 @@
+#MP Setstr s = "& ||""" ;foo
+s = #mp%ss
+#MP Setstr t = #@& ||##;"#
+t = #mp%st
+

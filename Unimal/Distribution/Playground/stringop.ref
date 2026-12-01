@@ -1,0 +1,27 @@
+wer
+wertyuiop
+rew
+poiuytrew
+..
+
+Segment is qwer
+Best-match string is 1
+Remainder is at 7
+Its value is iop.
+
+Splitting the path "C:/MacroExpressions/Unimal\Distr#ibution/Playground\"
+Segment: "C:"; next start is at position 3
+Segment: "MacroExpressions"; next start is at position 17
+Segment: "Unimal"; next start is at position 7
+Segment: "Distr#ibution"; next start is at position 14
+Segment: "Playground"; next start is at position 11
+Segment: ""; next start is at position 0
+Split in 6
+Join without separator
+    C:MacroExpressionsUnimal
+Join with separator
+    C:???MacroExpressions???Unimal
+Join with empty separator
+    C:MacroExpressionsUnimal
+
+

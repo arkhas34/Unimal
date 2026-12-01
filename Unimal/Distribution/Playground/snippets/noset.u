@@ -1,0 +1,54 @@
+#MP ;x=1
+#MP ;Set = 2
+#MP Set Pop1 = 3
+
+#MP ;Include "foo.txt"
+gaaa
+#MP ;Endfor
+
+
+#MP Macro foo
+In foo
+#MP Endm
+#MP Macro bar
+In bar
+#MP Endm
+#MP Macro proxy
+#MP  Expand #1#()
+#MP Endm
+#MP Macro proxy1
+#MP  Expand {%s#1#}()
+#MP Endm
+#MP Macro proxy2
+Composite name's suffixes are left-associated; below is a syntax error
+#MP  Expand %n%s#1#()
+#MP Endm
+
+#MP Setstr foo = "bar"
+#MP Expand foo()
+#MP Expand "foo"()
+#MP Expand {%sfoo}()
+
+#MP Expand proxy(foo)
+#MP Expand proxy({%sfoo})
+
+#MP Expand proxy1(foo)
+#MP Expand proxy1({%sfoo})
+
+#MP Expand proxy2(foo)
+#MP Expand proxy2({%sfoo})
+
+#MP len = "Ustrlen"("12345")
+#mp%dlen
+#MP len = Ustrlen("12345")
+#mp%dlen
+
+#MP e0 = Uexp(1,1,0,1)
+#mp%de0
+
+
+
+
+
+
+

@@ -1,0 +1,32 @@
+[Intentionally bad syntax  ]
+MP:S2001:badautoline.u:55 Bad syntax near   in target language interface
+
+---------- begin test ------------
+[Intentionally bad syntax  ]
+MP:S2001:badautoline.u:55 Bad syntax near   in target language interface
+
+Some text
+[Intentionally bad syntax  ]
+MP:S2001:badautoline.u:55 Bad syntax near   in target language interface
+
+More text
+---------- continue test ------------
+[Another Intentionally bad syntax  ]
+MP:S2001:badautoline.u:66 Bad syntax near   in target language interface
+
+#line 85 "badautoline.u"
+Some text with bad syntax 
+MP:S2001:badautoline.u:85 Bad syntax near <<EOL>> in target language interface
+
+
+[Another Intentionally bad syntax  ]
+MP:S2001:badautoline.u:66 Bad syntax near   in target language interface
+
+#line 88 "badautoline.u"
+More text
+
+MP:S2009:badautoline.u:72 Undefined macro uAutoLine-; ignored
+
+
+MP:S2022:badautoline.u:72 Recursive use of macro uAutoLine; ignored (use [])
+Aha!

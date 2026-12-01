@@ -1,0 +1,15 @@
+#MP x = Utan(1000,1,1,4)
+#mp%dx
+#MP x = Uatan(1000,1,1,1)
+#mp%dx
+#MP x = Uatan(1000,1,-1,1)
+#mp%dx
+#MP x = Ucos(1000,1,0,1)
+#mp%dx
+
+#MP Set x =
+#mp%dx
+#MP Set x = 1 5
+#mp%dx
+
+

@@ -1,0 +1,19 @@
+#line 3 "linetest.u"
+Some text
+blah
+
+blah
+#line 1 "empty.inc"
+1
+2
+#line 5 "empty.inc"
+3
+4
+#line 8 "linetest.u"
+
+#line 10 "linetest.u"
+A lit
+tle mo
+re t
+ext
+

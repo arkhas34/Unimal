@@ -1,0 +1,81 @@
+#define MIN(a, b) (((a)<(b))?(a):(b))
+#define MAX(a, b) (((a)>(b))?(a):(b))
+typedef unsigned char u8;
+#define SIZE_BIG 999999
+#define SIZE_A sizeof(long)
+#define SIZE_B sizeof(short)
+#define SIZE_C sizeof(char[12])
+#define SIZE_D sizeof(char[3])
+#define SIZE_E sizeof(char[6])
+#define SIZE_X 27
+#define SIZE_Y 27
+
+#MP Macro BeginData ;()
+#MP   pass = 1;
+#MP   For done = 0, 1
+#MP     count = 0;
+#MP Endm
+
+#MP Macro DefineEntry ;(size)
+#MP     count = count + 1
+#MP     prev = pass - 1
+#MP     prev1 = prev - 1
+#MP     prev_count = count - 1
+
+#MP; The contribution of 'size' minimum calc is the 'size' if it is greater than the previous min or SIZE_BIG otherwise
+#MP
+#MP     If pass==1
+typedef u8 contrib_#mp{%d pass}_#mp%dcount[#mp%n#1#];
+#MP     Else
+typedef u8 contrib_#mp{%d pass}_#mp%dcount[(sizeof(typemin_#mp{%d prev}_#mp%dnum_entries)>=#mp%n#1#)?SIZE_BIG:#mp%n#1#];
+#MP     Endif
+#MP
+#MP; size of typemin is the running min 
+#MP     If count==1
+typedef contrib_#mp{%d pass}_#mp%dcount typemin_#mp{%dpass}_#mp%dcount;
+#MP     Else
+typedef u8 typemin_#mp{%dpass}_#mp%dcount[MIN(sizeof(typemin_#mp{%d pass}_#mp%dprev_count), sizeof(contrib_#mp{%d pass}_#mp%dcount))];
+#MP     Endif
+
+#MP Endm
+
+#MP Macro EndData ;()
+#MP     If pass == 1
+#MP         num_entries = count
+#MP     Endif
+#MP     If pass == num_entries
+#MP         done = 2;
+const int sorted[] = {
+#MP         For i=1, num_entries
+    sizeof(typemin_#mp{%di}_#mp%dnum_entries),
+#MP         Endfor
+    SIZE_BIG
+};
+#include <stdio.h>
+int main()
+{
+    int i;
+    for(i=0; i<sizeof(sorted)/sizeof(sorted[0]); i++) {
+        printf("[%d]=%d\n", i+1, sorted[i]);
+    }
+    return 0;
+}
+#MP     Else
+#MP         pass = pass + 1
+#MP         done = 0
+#MP     Endif
+#MP   Endfor
+#MP Endm
+
+#MP Expand BeginData()
+#MP Expand DefineEntry(SIZE_Y)
+#MP Expand DefineEntry(SIZE_A)
+#MP Expand DefineEntry(SIZE_B)
+#MP Expand DefineEntry(SIZE_C)
+#MP Expand DefineEntry(SIZE_D)
+#MP Expand DefineEntry(SIZE_E)
+#MP Expand DefineEntry(SIZE_X)
+#MP Expand EndData()
+
+
+

@@ -1,0 +1,7 @@
+#MP Set x = 12345
+#MP Setstr s = {%dx%dx}
+#mp%ss
+#MP Set %dx = 314
+#mp%d%dx
+
+#MP Setstr s = {uJoin, #@foo#, {%dx}, #@bar#}

@@ -1,0 +1,14 @@
+
+
+
+{
+	u8 foo[sizeof(foo)-1u];
+	u8 a2[sizeof(bar)-1u];
+} =
+{
+	"foo",
+	"bar",
+};
+
+
+

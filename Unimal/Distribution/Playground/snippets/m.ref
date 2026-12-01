@@ -1,0 +1,58 @@
+This file tests string concatenation C-like (with blank between)
+and (with + between).
+This file tests recursive macro expansions with () and [] notation
+This file tests a few syntax errors in target language interface
+
+
+
+Got 3
+Digging with 3
+vvvvvvvvvvvvvvvvvvvvvvvvv
+
+MP:S2022:m.u:17 Recursive use of macro Rec; ignored (use [])
+^^^^^^^^^^^^^^^^^^^^^^^^^
+Got 2
+Digging with 2
+vvvvvvvvvvvvvvvvvvvvvvvvv
+
+MP:S2022:m.u:17 Recursive use of macro Rec; ignored (use [])
+^^^^^^^^^^^^^^^^^^^^^^^^^
+Got 1
+Digging with 1
+vvvvvvvvvvvvvvvvvvvvvvvvv
+
+MP:S2022:m.u:17 Recursive use of macro Rec; ignored (use [])
+^^^^^^^^^^^^^^^^^^^^^^^^^
+Got 0
+Reached bottom
+Came back
+Came back
+Came back
+
+vvvvvvvvvvvvvvvvvvvvvvvvv
+
+MP:S2001:m.u:29 Bad syntax near [; statement ignored
+^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Rec
+? Have a nice day!
+vvvvvvvvvvvvvvvvvvvvvvvvv
+
+ two
+MP:S2001:m.u:38 Bad syntax near   in target language interface
+
+	two
+MP:S2001:m.u:39 Bad syntax near 	 in target language interface
+
+^^^^^^^^^^^^^^^^^^^^^^^^^
+vvvvvvvvvvvvvvvvvvvvvvvvv
+ Bug?
+MP:S2001:m.u:42 Bad syntax near : in target language interface
+
+ Bug?
+MP:S2001:m.u:43 Bad syntax near , in target language interface
+
+^^^^^^^^^^^^^^^^^^^^^^^^^
+? Have a nice day!
+
+

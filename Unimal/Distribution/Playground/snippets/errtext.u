@@ -1,0 +1,6 @@
+Test that syntax error message is correct
+#MP x =
+#mp%dx must be 0
+#MP x = 0
+#MP x = 1<2&0
+#mp%dx must be 1

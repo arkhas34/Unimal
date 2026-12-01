@@ -1,0 +1,22 @@
+Isconst(y)=0
+Isconst(x+1)=1
+Isconst(#@abcd#)=1
+
+Parameter 1 is constant
+        (1)
+Parameter 2 is constant
+        (2)
+Parameter 3 is constant
+        (3)
+Parameter 4 is NOT constant; its name is x
+Parameter 4 is a number 1
+Parameter 4 is a string !@#$%^&
+Parameter 5 is constant
+        (1)
+Parameter 6 is NOT constant; its name is z
+Parameter 7 is constant
+        (qwerty)
+
+
+
+

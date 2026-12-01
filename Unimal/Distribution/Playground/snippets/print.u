@@ -1,0 +1,5 @@
+#MP Set s=1
+#MP Setstr s = %ns ;string named s is not defined
+#mp%ns
+#MP Setstr S = {%ns}
+#mp%nS

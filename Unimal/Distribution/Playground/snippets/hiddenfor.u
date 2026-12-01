@@ -1,0 +1,66 @@
+#MP Macro loop1           ;haha
+#MP     For i=1,3
+#MP Endm
+#MP Macro endl1
+endl1
+#MP     Endfor
+#MP Endm
+#MP Macro loop2           ;haha
+#MP     For j=1,4
+#MP Endm
+#MP Macro endl2
+endl2
+#MP     Endfor
+#MP Endm
+
+
+#MP Expand loop1()
+#MP Expand loop2()
+#MP ;For j=1,4
+i=#mp%di j=#mp%dj
+#MP ;Endfor
+#MP Expand endl2()
+#MP Expand endl1()
+
+#MP Macro MPINFO ;(arg)
+#MP     If Isconst (#1# {NUM,STR})
+#MP         If Isconst (#1# {NUM})
+The argument is a number #mp%d#1#
+#MP         Endif
+#MP         If Isconst (#1# {STR})
+The argument is a string "#mp%s#1#"
+#MP         Endif
+#MP     Else
+#MP         If Defined (#1# {NUM,STR,MAC})
+#MP             If Defined (#1# {NUM})
+The argument #mp%n#1# is a number #mp%d#1#
+#MP             Endif
+#MP             If Defined (#1# {STR})
+The argument #mp%n#1# is a string #mp%s#1#
+#MP             Endif
+#MP             If Defined (#1#{MAC})
+The argument #mp%n#1# is a macro name
+#MP             Endif
+#MP         Else
+The argument is not defined
+#MP         Endif
+#MP     Endif
+------------
+#MP Endm
+
+#MP Set y = 1
+#MP Setstr y = "x"
+#MP Expand MPINFO((y))
+#MP Expand MPINFO(y)
+#MP Expand MPINFO({y})
+#MP Expand MPINFO({%sy})
+#MP Expand MPINFO(15)
+#MP Expand MPINFO("just a string")
+#MP Expand MPINFO(endl1)
+#MP Expand MPINFO(blah)
+
+#MP Set %n_ = 2006
+#MP Set temp = 1
+#MP Setstr t = {%dtemp}
+#mp%s{%dtemp} = #mp%d%n_
+

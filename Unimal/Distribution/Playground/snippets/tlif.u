@@ -1,0 +1,20 @@
+#mp
+#mp%3
+#MP ;Error #mp%d
+#MP Set x = 1
+#MP Set y = 2
+#MP Set z12 = 2006
+#mp%dz%dx%dy
+#mp{ %d z %d x %d y }
+#mp{}
+#MP Setstr s = {}
+#MP Set %ss = 17
+#mp%d%ss
+
+
+#MP Set x = 1<2
+#mp%dx
+#MP Set x = 1&&2
+#mp%dx
+#MP Set y = 1 >> (-5)
+#mp%dy

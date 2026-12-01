@@ -1,0 +1,6 @@
+#line 4 "line-simple.u"
+abcdefgh        4
+#line 6 "line-simple.u"
+ abcdefgh 2      6
+#line 8 "line-simple.u"
+abcdefgh 2      8

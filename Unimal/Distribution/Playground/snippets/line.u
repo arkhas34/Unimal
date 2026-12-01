@@ -1,0 +1,48 @@
+#MP Include "autoline"
+#MP Setstr uErrorFormat="$F($L) : error $C$N: $M"
+#MP Setstr uAutoLineOption = "Infile"
+line #mp%uuAutoLine #mp%suAutoLine
+
+line #mp%uuAutoLine #mp%suAutoLine
+
+#MP Setstr uAutoLineOption = "Infile"
+#MP ;Export (0) "foo"
+line out #mp%suAutoLineOut #mp%uuAutoLineOut
+line out #mp%suAutoLineOut #mp%uuAutoLineOut
+line #mp%uuAutoLine #mp%suAutoLine
+line #mp%uuAutoLine #mp%suAutoLine
+line out #mp%suAutoLineOut #mp%uuAutoLineOut
+#MP Macro uAutoLine_
+#MP
+qwerty
+    #MP x=1
+    #MPExpand Foo("(auto)")
+#MP Endm
+#MP Include "dummy.txt"
+#MP Include "z..txt"
+#MP
+This is a #line simulation: #mp%uuAutoLine #mp%suAutoLine
+
+line #mp%uuAutoLine #mp%suAutoLine
+line #mp%uuAutoLine #mp%suAutoLine
+#MP ;Export (0) "bar"
+#MPFor i=1,3
+#MP   Error "intended"
+#MP If i% 2
+-line #mp%uuAutoLine #mp%suAutoLine
+#MP Else
++line #mp%uuAutoLine #mp%suAutoLine
+#MP Endif
+#MPEndfor
+#MP ;Expand Foo("")
+
+#MP If 1
+;#MP x=2
+ ==line #mp%uuAutoLine #mp%suAutoLine
+#MP Endif
+
+#MP Macro bar
+* line #mp%uuAutoLine #mp%suAutoLine
+#MP Endm
+#MP Include "z..txt"
+#MP Expand bar()

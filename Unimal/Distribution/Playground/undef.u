@@ -1,0 +1,24 @@
+#MP Macro aabb
+#MP Ifdef X
+	X is defined
+#MP Else
+	X is NOT defined
+#MP Endif
+#MP Endm
+						#MP
+#MP Macro UNDEF
+	#MP Undef #1#
+#MP Endm
+
+#MP Expand aabb()
+#MP Set X=1		   ;define X
+#MP Expand aabb()
+#MP Undef X		   ;undefine X
+#MP Expand aabb()
+
+#MP Set X=1		   	;define X
+#MP Expand aabb()
+
+#MP Expand UNDEF(X)   ;undefine X using macro
+#MP Expand aabb()
+

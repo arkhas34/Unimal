@@ -1,0 +1,19 @@
+
+MP:S2018:large.u:1 Literal number 01234567890123456 too large; replaced with maximum
+2147483647         
+1234567         
+
+MP:S2018:large.u:5 Literal number 0x01234567890123456 too large; replaced with maximum
+7fffffff         
+1234567         
+
+MP:S2018:large.u:9 Literal number 2147483648 too large; replaced with maximum
+-2147483647         
+80000000         
+
+MP:S2018:large.u:13 Literal number 0x800000000 too large; replaced with maximum
+7fffffff         
+-2147483648         
+
+MP:M3501:large.u:17 Subtraction overflow; result -2147483648 assumed
+-2147483648         

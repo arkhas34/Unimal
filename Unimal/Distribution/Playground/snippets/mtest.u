@@ -1,0 +1,37 @@
+#MP For i=1,10
+#MP Include "guarded.inc"
+#MP If 1
+#MP Macro Bar
+------ In Bar ---------
+#MP Endm
+#MP Macro Foo
+------ In Foo ---------
+#MP Endm
+#MP Else
+#MP Macro Bar
+------ Behind Bar ---------
+#MP Endm
+#MP Endif
+#mp%di
+#MP Expand Baz()
+#MP Endfor
+
+#MP Expand Foo()
+#MP Expand Bar()
+#mp%nuAutoLine = #mp%suAutoLine
+
+#MP Expand One()
+Undefine i and include unguarded and different macro definition
+#MP Undef i
+#MP Include "guarded.inc"
+#MP Expand One()
+
+#MP For k=1,2
+#MP Macro Strange
+------- In Strange ------
+#MP Endm
+#MP Endfor
+
+#MP Export (1) "foo.txt"
+#MP Expand Strange()
+

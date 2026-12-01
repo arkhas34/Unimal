@@ -1,0 +1,9 @@
+Test that syntax error message is correct
+
+MP:S2001:errtext.u:2 Bad syntax near <<EOL>>; statement ignored
+0 must be 0
+MP:S2011:errtext.u:3 Undefined parameter x; default assumed
+
+
+MP:S2001:errtext.u:5 Bad syntax near &; text ignored
+1 must be 1

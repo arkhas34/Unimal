@@ -1,0 +1,68 @@
+#line 4 "line.u"
+line 4 line.u
+
+line 6 line.u
+
+#line 10 "line.u"
+line out <stdout> 7
+line out <stdout> 8
+line 12 line.u
+line 13 line.u
+line out <stdout> 11
+#line 1 "dummy.txt"
+line 1 dummy.txt
+line 2 dummy.txt
+line 3 dummy.txt
+line 4 dummy.txt
+#line 10 "dummy.txt"
+
+#line 12 "dummy.txt"
+abcdefgh
+#line 15 "dummy.txt"
+abcdefgh 2
+#line 17 "dummy.txt"
+ ?!+=Last line 17 of dummy.txt
+#line 1 "z..txt"
+    line 1
+
+#line 4 "z..txt"
+    Xa=xa
+#line 8 "z..txt"
+aa
+bb
+cc
+#line 24 "line.u"
+This is a #line simulation: 24 line.u
+
+line 26 line.u
+line 27 line.u
+line.u(30) : error S2009: Undefined macro Error; ignored
+line.u(30) : error S2001: Bad syntax near "intended"; text ignored
+#line 32 "line.u"
+-line 32 line.u
+line.u(30) : error S2009: Undefined macro Error; ignored
+line.u(30) : error S2001: Bad syntax near "intended"; text ignored
+#line 34 "line.u"
++line 34 line.u
+line.u(30) : error S2009: Undefined macro Error; ignored
+line.u(30) : error S2001: Bad syntax near "intended"; text ignored
+#line 32 "line.u"
+-line 32 line.u
+#line 38 "line.u"
+
+#line 40 "line.u"
+;#MP x=2
+ ==line 41 line.u
+#line 43 "line.u"
+
+#line 1 "z..txt"
+    line 1
+
+#line 4 "z..txt"
+    Xa=xa
+#line 8 "z..txt"
+aa
+bb
+cc
+#line 45 "line.u"
+* line 45 line.u

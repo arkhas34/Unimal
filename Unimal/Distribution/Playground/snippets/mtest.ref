@@ -1,0 +1,44 @@
+blah blah
+
+1
+------ In Baz --------
+
+2
+------ In Baz --------
+
+3
+------ In Baz --------
+
+4
+------ In Baz --------
+
+5
+------ In Baz --------
+
+6
+------ In Baz --------
+
+7
+------ In Baz --------
+
+8
+------ In Baz --------
+
+9
+------ In Baz --------
+
+10
+------ In Baz --------
+
+------ In Foo ---------
+------ In Bar ---------
+uAutoLine = mtest.u
+
+------- 1 ---------
+Undefine i and include unguarded and different macro definition
+
+MP:S2002:guarded.inc:14 Macro One redefinition; ignored
+
+------- 1 ---------
+
+

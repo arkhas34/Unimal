@@ -1,0 +1,58 @@
+#MP ;SparseTableStart(LinePart1, size, LinePart2)
+#MP Macro SparseTableStart
+	#MP Set TempSize = #2#
+	#MP Set CurrLimit = TempSize
+	#MP Set NextStart = 0
+#mp%s#1##mp%uTempSize#mp%s#3#
+  #MPFor Step = 1, 2
+#MP Endm
+
+#MP ;DefineEntry(position, string)
+#MP Macro DefineEntry
+   #MP If Step == 1
+      #MP ;select an entry with smallest position
+      #MP Ifdef Rendered%u#1#	
+         #MP ;if already rendered, ignore
+      #MP Else
+         #MP If #1# < CurrLimit
+            #MP Set CurrLimit = #1#
+         #MP Endif
+      #MP Endif
+   #MP Endif ;step 1
+   #MP If Step == 2
+      #MP ;Render the entry with smallest position
+      #MP If #1#==CurrLimit
+#mp%s#2#
+         #MP Set Rendered%u#1# = 1
+            #MP Set NextStart = CurrLimit+1
+      #MP Endif
+   #MP Endif ;step 2
+#MP Endm ;DefineEntry
+
+#MP ;SparseTableEnd(dummy_string, LastLine)
+#MP Macro SparseTableEnd
+   #MP If Step==1
+      #MP For Index = NextStart, CurrLimit-1
+         #MP ;render enough dummy lines
+#mp%s#1#
+      #MP Endfor
+      #MP If  !(CurrLimit < TempSize)
+         #MP ;render the last line
+#mp%s#2#
+         #MP Set Step=10 ;this will end the loop
+      #MP Endif 
+   #MP Endif ;step 1
+   #MP If Step==2
+      #MP Set Step=0  ;to become a 1 on Endfor
+	#MP Set CurrLimit = TempSize
+	#MP Endif
+  #MPEndfor	
+#MP Endm
+
+#MP ;This is a declaration for C
+#MP Expand SparseTableStart(#@const mytype SparseTable[#, 32, #@] = {#)
+   #MP Expand DefineEntry(9, #@  Ob1,#)	 ;value 1 at offset 9
+   #MP Expand DefineEntry(11, #@  Ob2,#) ;value 2 at offset 11
+   #MP Expand DefineEntry(24, #@  Ob3,#) ;value 3 at offset 24
+   #MP Expand DefineEntry(27, #@  Ob4,#) ;value 4 at offset 27
+#MP Expand SparseTableEnd(#@  Dummy,#, #@};#)

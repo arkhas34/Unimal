@@ -1,0 +1,22 @@
+#MP Macro shifts
+#MP Set x = #0010#<<#2#
+x= #mp%xx
+#MP Set y = #1#>>#2#
+y=#mp%xy
+#MP Endm
+
+#MP ;Expand shifts()
+#MP ;Expand shifts()
+#MP Expand shifts(1,3+4)
+
+#MP Macro sum
+#MP Set s = 0
+#MP For i=1, #0#
+#MP Set s = s + #i#
+#i#=#mp%s#i#
+#MP Endfor
+#MP Endm
+
+#MP Expand sum(1,2,3,4,5,6,7,8,9,10,11, 12,13, 14, 15, 16, 17, 18,19,20,21,22,23,24,25)
+
+sum=#mp%ds

@@ -1,0 +1,8 @@
+#MP Include "autoline"
+#MP Setstr uAutoLineOption = "Infile"
+#MP
+abcdefgh        #mp%uuAutoLine
+#MP
+ abcdefgh 2      #mp%uuAutoLine
+#MP
+abcdefgh 2      #mp%uuAutoLine

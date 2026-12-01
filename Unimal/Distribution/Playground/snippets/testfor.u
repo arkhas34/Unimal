@@ -1,0 +1,26 @@
+#MP x = 0
+
+#MP For x=0,4
+In Repeat: x=#mp%dx
+#MP Endfor
+
+#MP Macro rpt
+#MP    For x=x,#1#
+#MP Endm
+#MP Macro endrpt
+#MP    Endfor
+#MP Endm
+
+#MP rpt(10)
+In rpt: x=#mp%dx
+#MP Endfor
+
+#MP    For x=x,15
+In endrpt: x=#mp%dx
+#MP endrpt
+
+#MP rpt(20)
+In rptendrpt: x=#mp%dx
+#MP endrpt
+
+Final: x=#mp%dx

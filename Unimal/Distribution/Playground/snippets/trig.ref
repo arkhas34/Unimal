@@ -1,0 +1,15 @@
+
+MP:M3510:trig.u:1 Unknown function Utan; result 0 assumed
+0
+250
+-250
+1000
+
+
+MP:S2001:trig.u:10 Bad syntax near <<EOL>>; statement ignored
+1000
+
+MP:S2001:trig.u:12 Bad syntax near 5; text ignored
+1
+
+

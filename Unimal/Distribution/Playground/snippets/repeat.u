@@ -1,0 +1,68 @@
+#MP x = 0
+
+#MP Repeat
+In Repeat: x=#mp%dx
+#MP x = x+1
+#MP While x<0
+
+#MP Macro rpt
+#MP    Repeat
+#MP Endm
+#MP Macro endrpt
+#MP    While #1#
+#MP Endm
+
+#MP rpt
+In rpt: x=#mp%dx
+#MP x = x+1
+#MP While x<10
+
+#MP Repeat
+In endrpt: x=#mp%dx
+#MP x = x+1
+#MP endrpt(x<15)
+
+#MP rpt
+In rptendrpt: x=#mp%dx
+#MP x = x+1
+#MP endrpt(x<20)
+
+----------------------------------
+#MP Macro rpt2
+#MP    rpt
+#MP Endm
+#MP Macro endrpt2
+#MP    endrpt (#1#)
+#MP Endm
+
+#MP rpt2
+In rpt2: x=#mp%dx
+#MP x = x+1
+#MP While x<25
+
+#MP Repeat
+In endrpt2: x=#mp%dx
+#MP x = x+1
+#MP endrpt2(x<30)
+
+#MP rpt2
+In rptendrpt2: x=#mp%dx
+#MP x = x+1
+#MP endrpt2(x<35)
+
+----------------------------------
+
+#MP rpt2
+In rpt2-1: x=#mp%dx
+#MP x = x+1
+#MP endrpt (x<40)
+
+#MP rpt
+In endrpt2-1: x=#mp%dx
+#MP x = x+1
+#MP endrpt2(x<45)
+
+Final: x=#mp%dx
+
+Check error:
+#MP endrpt(3)

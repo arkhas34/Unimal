@@ -1,0 +1,47 @@
+This file tests string concatenation C-like (with blank between)
+and (with + between).
+This file tests recursive macro expansions with () and [] notation
+This file tests a few syntax errors in target language interface
+
+#MP Setstr x = "R" "e" "c"
+
+#MP Macro Rec
+Got #mp%d#1#
+#MP If #1#==0
+Reached bottom
+#MP Endif
+#MP ;Else
+#MP If #1#!=0
+Digging with #mp%d#1#
+vvvvvvvvvvvvvvvvvvvvvvvvv
+#MP  Rec(#1#-1)
+^^^^^^^^^^^^^^^^^^^^^^^^^
+#MP  Rec[#1#-1]
+Came back
+#MP Endif
+#MP Endm
+
+#MP %s x(3)
+
+#MP Setstr one = "Have "
+#MP x = 0x321
+vvvvvvvvvvvvvvvvvvvvvvvvv
+#MP Setstr two = [x-1]  one + "a " + {uJoin, "nice", " " [100] "ay!"}
+^^^^^^^^^^^^^^^^^^^^^^^^^
+#MP Setstr three = [100] "ay!"
+#MP Setstr two = "?" [x-1]  one + "a " + {uJoin, "nice ", three}
+
+#mp%sx
+#mp%stwo
+vvvvvvvvvvvvvvvvvvvvvvvvv
+
+#mp%s two
+#mp%s	two
+^^^^^^^^^^^^^^^^^^^^^^^^^
+vvvvvvvvvvvvvvvvvvvvvvvvv
+#mp{%s :,+-';>   ?/<`~=[]{() two} Bug?
+#mp{%s,+-';>   ?/<`~=[]{() two} Bug?
+^^^^^^^^^^^^^^^^^^^^^^^^^
+#mp{%s		two}
+
+

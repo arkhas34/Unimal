@@ -1,0 +1,15 @@
+#MP Macro Test
+#MP For i=0,#0#
+=In Macro Test: #mp%di
+#MP Endfor
+#MP Endm
+
+1
+#MP Expand Test(3)
+2
+#MP Expand Test 
+3
+#MP Test(3, 5)
+4
+#MP Test
+

@@ -1,0 +1,28 @@
+#MP;calculate the bucket size 
+#MP;(and corresponding exponent for the shift operator)
+#MP Set N=20 ;constant divisor
+#MP Set M=1  ;initial bucket size
+#MP For n = 0, 1000 ;any insane number
+#MP  If 2*M>N
+#MP 	Set exponent=n
+#MP 	Set n=2000 ;break the loop
+#MP  Else
+#MP 	Set M=2*M ;try next bucket size
+#MP  Endif
+#MP Endfor
+;generate the remainder function (most importantly, the table
+remainder#mp%uN(unsigned char x)
+{
+  static const unsigned char bucket#mp%uN[] = {
+#MP Set LastMultiple=0
+#MP For n = 1, 256/M ;number of bits in x over the bucket size
+#MP  Set Temp = ((n*M-1)/N)*N
+  #mp%uTemp,
+#MP Endfor
+};
+  int remainder;
+  remainder = (signed)x - bucket#mp%uN[x>>#mp%uexponent];
+  if(remainder<0) remainder += #mp%uN;
+  return remainder;
+}
+

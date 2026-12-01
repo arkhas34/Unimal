@@ -1,0 +1,22 @@
+#MPMacro StartComment
+#MP If CommentOption
+/*
+#MPEndm
+#MPMacro EndComment
+*/
+#MP Endfor
+#MPEndm
+
+#MP CommentOption=1
+
+:::Comment is output
+#MP Expand StartComment()
+blah blah
+#MP Expand EndComment()
+
+#MP CommentOption=0
+
+:::Comment is suppressed
+#MP Expand StartComment()
+BLAH BLAH
+#MP Expand EndComment()

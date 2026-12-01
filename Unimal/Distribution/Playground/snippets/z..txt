@@ -1,0 +1,10 @@
+    line #mp%uuAutoLine
+
+    #MP If 1
+    Xa=xa
+    #MP Endif
+    #MP
+    #MP
+aa
+bb
+cc

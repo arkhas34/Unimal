@@ -1,0 +1,17 @@
+#MP Macro set
+#MP Set #1# = 4
+#MP Set #0# = 13
+in macro #mp%d#1#
+#MP Endm
+
+#MP Macro test0
+#MP Expand set(#0#)
+#mp%d#0#
+#MP Endm
+
+#MP Expand test0(ab, cd)
+
+#MP Set x = 3000
+#mp%dx
+#MP Expand set(x)
+#mp%dx

@@ -1,0 +1,14 @@
+s: "Quoted" string #
+t: #Unimal# string "
+In macro "foo"
+In macro "foo"
+s: bar
+s: bar
+s: foo
+In macro "foo"
+
+MP:S2009:qstring.u:21 Undefined macro bar; ignored
+
+MP:S2009:qstring.u:23 Undefined macro bar; ignored
+
+MP:S2009:qstring.u:24 Undefined macro foo; ignored

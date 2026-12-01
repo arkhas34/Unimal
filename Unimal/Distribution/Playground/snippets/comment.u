@@ -1,0 +1,22 @@
+Trouble with EndComment_%dCommentOption, works directly
+#MPMacro StartComment_0
+/*
+#MPEndm
+#MPMacro EndComment_0
+*/
+#MPEndm
+#MPMacro StartComment_1
+#MP For dummy=1,0
+#MPEndm
+#MPMacro EndComment_1
+#MP Endfor
+#MPEndm
+
+#MP CommentOption=1
+
+:::Comment is suppressed
+#MP Expand StartComment_%dCommentOption()
+BLAH BLAH
+#MP Expand EndComment_%dCommentOption_()
+
+#MP ;foo

@@ -1,0 +1,6 @@
+Trouble with EndComment_%dCommentOption, works directly
+
+
+:::Comment is suppressed
+
+MP:S2000:comment.u:22 Unbalanced (missing) Endfor/While/Endif/Endm at end of file; aborting

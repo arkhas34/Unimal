@@ -1,0 +1,65 @@
+
+In Repeat: x=0
+
+
+In rpt: x=1
+In rpt: x=2
+In rpt: x=3
+In rpt: x=4
+In rpt: x=5
+In rpt: x=6
+In rpt: x=7
+In rpt: x=8
+In rpt: x=9
+
+In endrpt: x=10
+In endrpt: x=11
+In endrpt: x=12
+In endrpt: x=13
+In endrpt: x=14
+
+In rptendrpt: x=15
+In rptendrpt: x=16
+In rptendrpt: x=17
+In rptendrpt: x=18
+In rptendrpt: x=19
+
+----------------------------------
+
+In rpt2: x=20
+In rpt2: x=21
+In rpt2: x=22
+In rpt2: x=23
+In rpt2: x=24
+
+In endrpt2: x=25
+In endrpt2: x=26
+In endrpt2: x=27
+In endrpt2: x=28
+In endrpt2: x=29
+
+In rptendrpt2: x=30
+In rptendrpt2: x=31
+In rptendrpt2: x=32
+In rptendrpt2: x=33
+In rptendrpt2: x=34
+
+----------------------------------
+
+In rpt2-1: x=35
+In rpt2-1: x=36
+In rpt2-1: x=37
+In rpt2-1: x=38
+In rpt2-1: x=39
+
+In endrpt2-1: x=40
+In endrpt2-1: x=41
+In endrpt2-1: x=42
+In endrpt2-1: x=43
+In endrpt2-1: x=44
+
+Final: x=45
+
+Check error:
+
+MP:S2021:repeat.u:12 Unmatched While; ignored

@@ -1,0 +1,51 @@
+
+//This is the table definition
+const struct mystruct[] = {
+	{9, myob#1},
+	{11, yourob#2},
+	{24, ourob#3},
+	{27, theirob#4},
+};
+
+//This is the lookup table
+const unsigned short mylookup[] = {
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		1,
+		0,
+		2,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		3,
+		0,
+		0,
+		4,
+		0,
+		0,
+		0,
+		0,
+};
+
+//This is an access method
+unsigned short myaccess(unsigned short key)
+{
+	if (key>sizeof(mylookup)/sizeof(mylookup[0]) return 0;
+	return mylookup[key];
+}

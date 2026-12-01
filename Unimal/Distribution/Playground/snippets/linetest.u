@@ -1,0 +1,14 @@
+#MP Include "autoline.inc"
+#MP Setstr uAutoLineOption = "Infile"
+Some text
+blah
+
+blah
+#MP Include "empty.inc"
+
+#MP
+A lit
+tle mo
+re t
+ext
+

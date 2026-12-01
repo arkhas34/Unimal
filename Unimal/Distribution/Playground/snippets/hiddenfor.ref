@@ -1,0 +1,53 @@
+
+
+i=1 j=1
+endl2
+i=1 j=2
+endl2
+i=1 j=3
+endl2
+i=1 j=4
+endl2
+endl1
+i=2 j=1
+endl2
+i=2 j=2
+endl2
+i=2 j=3
+endl2
+i=2 j=4
+endl2
+endl1
+i=3 j=1
+endl2
+i=3 j=2
+endl2
+i=3 j=3
+endl2
+i=3 j=4
+endl2
+endl1
+
+
+The argument is a number 1
+------------
+The argument y is a number 1
+The argument y is a string x
+------------
+The argument is a string "y"
+------------
+The argument is a string "x"
+------------
+The argument is a number 15
+------------
+The argument is a string "just a string"
+------------
+The argument endl1 is a macro name
+------------
+The argument is not defined
+------------
+
+{%dtemp} = 2006
+MP:S2001:hiddenfor.u:65 Bad syntax near { in target language interface
+
+
