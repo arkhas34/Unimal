@@ -1,0 +1,6 @@
+Case U01: Ulog 
+uLog(1,1,1,1) = 0 (expected 0)
+uLog(100,1,271828,100000) = 100 (expected 100)
+
+Case U02: Wrong -I paths in response file
+Included test.inc

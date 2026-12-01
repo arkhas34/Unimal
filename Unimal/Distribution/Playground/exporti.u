@@ -1,0 +1,8 @@
+#MP Include #@export.ui# 
+
+#include <stdio.h>
+#MP Expand HeaderSection(#@#, #@mydepend.mak#)
+#MP Expand HeaderInclude(#@header1.h#)
+#MP Expand HeaderInclude(#@header2.h#)
+#MP Expand HeaderInclude(#@header3.h#)
+#MP Expand EndHeaders()

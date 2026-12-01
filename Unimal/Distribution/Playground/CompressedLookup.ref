@@ -1,0 +1,49 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+const ob_type myobjects[] = {	//This is the table definition
+{9, myob}, 
+{11, yourob}, 
+{24, ourob}, 
+{27, theirob}, 
+   }; //End of the original object table
+const unsigned short mylookup[] = { //start of common hash/lookup table(s) merged together
+				0,
+				1,
+				3,
+				2,
+				2,
+				4,
+}; //done with common table
+unsigned myaccess(int key) //access method
+		{
+		 unsigned Object; //reference to the object in ObjTable
+		 int LookupOffset; //offset of the start of the secondary lookup table
+		 int digest = key/4; //quotient
+		 int lookup = key%4; //remainder
+		 digest = digest-2; // back by leading 0's in digest table
+		 LookupOffset = mylookup[digest]; //start of the lookup table;
+		 Object = mylookup[LookupOffset+lookup]; //object reference
+		 if(Object<1 || Object >4) return 0; //out of range
+		 if(myobjects[Object-1].key != key) return 0; //check failed
+		 return Object;
+		}
+
+
+

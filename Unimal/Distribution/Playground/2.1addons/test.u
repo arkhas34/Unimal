@@ -1,0 +1,8 @@
+foo=[#mp%sfoo] [#mp%dfoo]
+bar=[#mp%sbar] [#mp%dbar]
+#MP Save bar
+#MP Setstr bar [100] [100+0xffffff00] + [-0xff91]
+#MP Set bar 33-1
+bar=[#mp%sbar] [#mp%dbar]
+#MP Restore bar
+bar=[#mp%sbar] [#mp%dbar]

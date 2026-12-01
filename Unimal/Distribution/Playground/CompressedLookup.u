@@ -1,0 +1,186 @@
+#MP Set SplitDivisor = 4	  ;qoutient (3 bits) will be the digest
+#MP							  ;remainder (2 bits) will be the lookup offset
+
+#MP Macro Pass0Handler
+#MP Ifdef Occurred%uDigest
+	#MP Else
+		#MP Set Occurred%uDigest = 1
+		#MP Set DigestCount = DigestCount+1
+	#MP Endif  
+	#MP Expand Minimum(Digest, MinDigest)
+	#MP Expand Minimum(Lookup, MinLookup%uDigest)
+#MP Endm
+
+#MP ; Pass0EndHandler(common_table_C_type, coomon_table name)
+#MP Macro Pass0EndHandler
+   }; //End of the original object table
+#mp%s#1# #mp%s#2#[] = { //start of common hash/lookup table(s) merged together
+   #MP Set MergeCount = DigestCount
+#MP Endm
+
+#MP Macro Pass1Handler	   
+	#MP Set CommonTable%u#1# = 0 ;any value, just have it defined
+	#MP Expand Maximum(#1#, LastItem) 
+#MP Endm
+
+#MP Macro Pass1EndHandler	   ;* +
+#MP Endm
+
+#MP Macro Pass2Handler
+	#MP Set OKMerge%uDigest = 1 ;set "OK to merge"
+#MP Endm
+
+#MP Macro Pass2EndHandler	   ;*
+#MP Endm
+
+#MP Macro Pass3Handler
+	#MP Ifdef Merged%uDigest
+	#MP Else ;That is, if the lookup table for Digest is not merged yet
+		#MP Set Temp = Lookup-MinLookup%uDigest+shift
+		#MP Ifdef CommonTable%uTemp
+			#MP Set OKMerge%uDigest = 0
+		#MP Endif
+	#MP Endif
+#MP Endm
+
+#MP Macro Pass3EndHandler
+	#MP Set TableToMerge = -1 ;no table selected to merge yet for pass 4
+#MP Endm
+
+#MP Macro Pass4Handler
+	#MP If TableToMerge == -1
+		#MP Ifdef Merged%uDigest
+		#MP Else
+			#MP If OKMerge%uDigest == 1
+				#MP Set TableToMerge = Digest
+				#MP Set Merged%uDigest = 1
+				#MP Set MergeCount = MergeCount - 1
+				#MP Set Temp = Digest - MinDigest
+				#MP Set CommonTable%uTemp = -MinLookup%uDigest+shift
+			#MP Endif
+		#MP Endif
+	#MP Endif ;end selecting the table
+	#MP If TableToMerge == Digest ;this table (Lookup%uDigest) being merged
+		#MP Set Temp1 = Lookup + CommonTable%uTemp
+		#MP Set CommonTable%uTemp1 = Offset		;point to the object
+		#MP Expand Maximum(Temp1, LastItem)
+	#MP Endif
+#MP Endm
+
+#MP ;Pass4EndHandler(access_func_name, lookup_table_name)
+#MP Macro Pass4EndHandler
+	#MP If !(MergeCount==0)
+		#MP Set shift = shift + 1
+		#MP Set pass = 1 ;wrap around from 4 back to 2
+	#MP Else ;all tables merged
+		#MP For Temp=0, LastItem
+			#MP Ifdef CommonTable%uTemp
+				#mp%uCommonTable%uTemp,
+			#MP Else
+				0,
+			#MP Endif
+		#MP Endfor	;done with table
+}; //done with common table
+#mp%s#1#(int key) //access method
+		{
+		 unsigned Object; //reference to the object in ObjTable
+		 int LookupOffset; //offset of the start of the secondary lookup table
+		 int digest = key/4; //quotient
+		 int lookup = key%4; //remainder
+		 digest = digest-#mp%uMinDigest; // back by leading 0's in digest table
+		 LookupOffset = #mp%s#2#[digest]; //start of the lookup table;
+		 Object = #mp%s#2#[LookupOffset+lookup]; //object reference
+		 if(Object<1 || Object >#mp%uOffset) return 0; //out of range
+		#MP ;NEW STEP 5 FOLLOWS TO RENDER THE END OF THE TABLE
+	#MP Endif
+#MP Endm
+
+
+#MP Macro Minimum
+	#MPIfdef #2#
+		#MP If #1#<#2#
+			#MP Set #2# = #1#	 ;Set to current minimum
+		#MP Endif
+	#MPElse
+			#MP Set #2# = #1#	 ;Minimum of one element equals to that element
+	#MPEndif
+#MP Endm
+
+#MP Macro Maximum
+	#MPIfdef #2#
+		#MP If #1#>#2#
+			#MP Set #2# = #1#
+		#MP Endif
+	#MPElse
+			#MP Set #2# = #1#
+	#MPEndif
+#MP Endm
+
+
+#MP ;StartTable(object_type_string, object_name_string)
+#MP Macro StartTable
+	#MP Set DigestCount = 0 ;to count the number of different digests
+	#MP Set shift = 1 ;to know how far to the right shift the secondary tables
+#mp%s#1# #mp%s#2#[] = {	//This is the table definition
+	#MP For pass = 0, 5 ;THE UPDATED LIMIT
+		#MP Set Offset=0 ;to count the current object's number
+		#MP If pass==5 ;NEW ADDITION
+		 if(#mp%s#2#[Object-1].key != key) return 0; //check failed
+		 return Object;
+		}
+		#MP Endif 
+#MP Endm
+
+#MP Macro EndTable
+	#MP If pass==0
+	#MP Expand Pass0EndHandler(#2#, #3#)  ;*
+	#MP Endif
+	#MPIf pass == 1
+		#MPExpand Pass1EndHandler() ;note parentheses
+	#MPEndif
+	#MPIf pass == 2
+		#MPExpand Pass2EndHandler()
+	#MPEndif
+	#MPIf pass == 3	   
+		#MPExpand Pass3EndHandler()
+	#MPEndif
+	#MPIf pass == 4
+		#MPExpand Pass4EndHandler(#1#, #3#)	
+	#MPEndif 
+   #MP Endfor ;close the loop opened in StartTable
+#MP Endm
+
+
+#MP ;DefineOb(key, defintion_string)
+#MP Macro DefineOb
+	#MP Set Offset=Offset+1 ;count the current object's number
+	#MP Set Digest = #1#/SplitDivisor ;digest
+	#MP Set Lookup = #1#%SplitDivisor ;lookup table offset
+	#MP If pass==0
+		#MP ;first of all, allocate the object itself
+{#mp%u#1#, #mp%s#2#}, 
+#MP Expand Pass0Handler()
+	#MP Endif
+	#MPIf pass == 1
+		#MPExpand Pass1Handler((Digest-MinDigest)) ;note parentheses
+	#MPEndif
+	#MPIf pass == 2
+		#MPExpand Pass2Handler()
+	#MPEndif
+	#MPIf pass == 3
+		#MPExpand Pass3Handler()
+	#MPEndif
+	#MPIf pass == 4
+		#MPExpand Pass4Handler()
+	#MPEndif 
+#MP Endm
+
+#MP Expand StartTable(#@const ob_type#, #@myobjects#)
+	#MP Expand DefineOb (9, #@myob#)
+	#MP Expand DefineOb (11, #@yourob#)
+	#MP Expand DefineOb(24, #@ourob#)
+	#MP Expand DefineOb(27, #@theirob#)
+#MP Expand EndTable(#@unsigned myaccess#, #@const unsigned short#, #@mylookup#) 
+
+
+

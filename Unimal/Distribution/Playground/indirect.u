@@ -1,0 +1,10 @@
+#MP Macro func ;(Name, lim)
+  #MP For I=-#2#, #2#
+	#MP Compute func = #1#(1000000, 1, (-I*I), 50)
+	#mp%dfunc./1000000,
+  #MP Endfor
+#MP Endm
+
+double const myexp[] = {
+	#MP Expand func(#@Uexp#, 10)
+};

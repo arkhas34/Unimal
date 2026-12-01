@@ -1,0 +1,16 @@
+
+direct:
+    in foo
+
+by literal name
+    in foo
+
+by parameter name
+    in foo
+
+by passed parameter (literal)
+    in foo
+by passed parameter (param)
+    in foo
+    in foo
+

@@ -1,0 +1,16 @@
+#include <stdio.h>
+main()
+{
+#MPSet ABC = 4
+#define x #mp%dABC
+#MPSet ABC%uABC = 7
+#MPSet N = ABC%uABC + 2
+#define y #mp%dN
+  #MPFor X = 10, 13
+	#MPIf  X == 12
+		printf("Hello, %d world!\n", myVar#mp%uX);
+	#MPElse
+		printf("Bye\n");
+	#MPEndif
+  #MPEnd
+}

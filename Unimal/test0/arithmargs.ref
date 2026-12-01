@@ -1,0 +1,22 @@
+
+MP:S2017:arithmargs.u:1 Wrong number of arguments to the math  function; default result assumed
+x=0
+
+
+MP:S2017:arithmargs.u:4 Wrong number of arguments to the Ustrlen function; default result assumed
+x=0
+
+
+MP:S2017:arithmargs.u:7 Wrong number of arguments to the Usin function; default result assumed
+x=0
+
+
+MP:M3502:arithmargs.u:10 Multiplication overflow; result -2147483648 assumed
+x=-2147483648, expected -2147483648
+
+
+MP:M3514:arithmargs.u:13 Division overflow; result 2147483647 assumed
+x=2147483647, expected 2147483647
+
+x=0, expected 0
+

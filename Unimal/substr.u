@@ -1,0 +1,11 @@
+#MP Setstr s = "abcedefgh"
+#MP Setstr t = {uSubstr, s, 0, 4}
+t = #mp%st
+#MP Setstr t = {uSubstr, s, 8, -5}
+t = #mp%st
+#MP Setstr t = {uSubstr, s, -10, -1}
+t = #mp%st
+#MP Setstr t = {uSubstr, s, -1, 100}
+t = #mp%st
+#MP Setstr t = {uSubstr, s, 2, 400}
+t = #mp%st

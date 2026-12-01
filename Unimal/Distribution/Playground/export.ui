@@ -1,0 +1,14 @@
+#MP Include #@export1.ui#
+
+#MP Macro HeaderInclude ; (header.h)
+#MP If n==0 ;to the dependency.mak
+#mp%s#1# \
+#MP Else ;to the filename.c
+#include <#mp%s#1#>
+#MP Endif
+#MP Endm
+
+#MP Macro EndHeaders ;merely an Endfor wrapper
+#MP Endfor
+#MP Endm
+

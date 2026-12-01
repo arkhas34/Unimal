@@ -1,0 +1,33 @@
+
+
+
+const unsigned SparseTable[] = {
+          1, /* Offset=9 */
+	   0, /* dummy */
+          2, /* Offset=11 */
+	   0, /* dummy */
+	   0, /* dummy */
+	   0, /* dummy */
+	   0, /* dummy */
+	   0, /* dummy */
+	   0, /* dummy */
+	   0, /* dummy */
+	   0, /* dummy */
+	   0, /* dummy */
+	   0, /* dummy */
+	   0, /* dummy */
+	   0, /* dummy */
+          3, /* Offset=24 */
+	   0, /* dummy */
+	   0, /* dummy */
+          4, /* Offset=27 */
+};
+
+
+int myaccess(unsigned index)
+{
+	if(index>27) return 0; // last entry is at 27
+	if(index<9) return 0; // first entry is at 9
+	return SparseTable[index-9];
+}
+

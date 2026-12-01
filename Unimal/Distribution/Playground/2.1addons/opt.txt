@@ -1,0 +1,4 @@
+-fopt1.txt
+		-Nfoo=-2007
+	-Sfoo=Hello
+#include ../makefile

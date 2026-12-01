@@ -1,0 +1,8 @@
+Case U01: Ulog 
+#MP x = Ulog(1,1,1,1)
+uLog(1,1,1,1) = #mp%dx (expected 0)
+#MP x = Ulog(100,1,271828,100000)
+uLog(100,1,271828,100000) = #mp%dx (expected 100)
+
+Case U02: Wrong -I paths in response file
+#MP Include "test.inc"

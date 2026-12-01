@@ -1,0 +1,10 @@
+const int myfunction[] = {
+#MP For n = 0, 10
+	#MP If n%2 ;remainder of n/2
+		#MP Set temp = n*n
+	#MP Else
+		#MP Set temp = (n+1)*(n-1)
+	#MP Endif
+	#mp%dtemp, /* n=#mp%dn */
+#MP End
+};

@@ -1,0 +1,23 @@
+#MP Macro foo
+    in foo
+#MP Endm
+
+direct:
+#MP Expand foo()
+
+by literal name
+#MP Expand #@foo#() ;wrong no longer
+
+by parameter name
+#MP Setstr s = #@foo#
+#MP Expand %ss()
+
+by passed parameter (literal)
+#MP Macro exec
+#MP   Expand #1#()
+#MP Endm
+#MP Expand exec(#@foo#)
+by passed parameter (param)
+#MP Expand exec(%ss)
+#MP Expand exec(foo)
+

@@ -1,0 +1,53 @@
+#MP ;DefineEntry(position, value)
+#MP Macro DefineEntry
+	#MP Set Entry%u#1# = #2#
+	#MP Expand Minimum(#1#, _MinOffset)
+	#MP Expand Maximum(#1#, _MaxOffset)
+#MP Endm
+
+#MP Macro Minimum
+	#MPIfdef #2#
+		#MP If #1#<#2#
+			#MP Set #2# = #1#	 ;Set to current minimum
+		#MP Endif
+	#MPElse
+		#MP Set #2# = #1#	 ;Minimum of one element equals to that element
+	#MPEndif
+#MP Endm
+#MP Macro Maximum
+	#MPIfdef #2#
+		#MP If #1#>#2#
+			#MP Set #2# = #1#
+		#MP Endif
+	#MPElse
+			#MP Set #2# = #1#
+	#MPEndif
+#MP Endm
+
+#MP ;SparseTableEnd(size, dummy_value)
+#MP Macro SparseTableEnd
+   #MP For Index = _MinOffset, _MaxOffset
+	#MP Ifdef Entry%uIndex
+          #mp%uEntry%uIndex, /* Offset=#mp%uIndex */
+	#MP Else
+	   #mp%u#1#, /* dummy */
+	#MP Endif
+   #MP Endfor
+#MP Endm
+
+const unsigned SparseTable[] = {
+   #MP Expand DefineEntry(9, 1)	 ;value 1 at offset 9
+   #MP Expand DefineEntry(11, 2)	 ;value 2 at offset 11
+   #MP Expand DefineEntry(24, 3)	 ;value 3 at offset 24
+   #MP Expand DefineEntry(27, 4)	 ;value 4 at offset 27
+   #MP Expand SparseTableEnd( 0)
+};
+
+
+int myaccess(unsigned index)
+{
+	if(index>#mp%u_MaxOffset) return 0; // last entry is at #mp%u_MaxOffset
+	if(index<#mp%u_MinOffset) return 0; // first entry is at #mp%u_MinOffset
+	return SparseTable[index-#mp%u_MinOffset];
+}
+

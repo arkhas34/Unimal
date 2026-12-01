@@ -1,0 +1,6 @@
+double const myexp[] = {
+#MP For I=-10, 10
+	#MP Compute X = Uexp(1000000, 1, (-I*I), 50)
+	#mp%dX./1000000,
+#MP Endfor
+};

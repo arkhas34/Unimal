@@ -1,0 +1,23 @@
+#MP Macro M1
+	1111111
+#MP Endm
+
+#MP Macro M2
+	2222222
+#MP Endm
+
+#MP Macro Mnum ;calls M1 or M2	by number
+#MP Expand M%d#1#()
+#MP Endm
+
+#MP Macro Mname ;calls M1 or M2	by name
+#MP Expand #1#()
+#MP Endm
+
+#MP Expand Mnum(1)
+#MP Expand Mnum(2)
+#MP Expand Mname(#@M1#)
+#MP Expand Mname(#@M2#)
+
+#MP Expand Mnum(0)
+#MP Expand Mname(#@-#)

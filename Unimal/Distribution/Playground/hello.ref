@@ -1,0 +1,10 @@
+#include <stdio.h>
+main()
+{
+#define x 4
+#define y 9
+		printf("Bye\n");
+		printf("Bye\n");
+		printf("Hello, %d world!\n", myVar12);
+		printf("Bye\n");
+}

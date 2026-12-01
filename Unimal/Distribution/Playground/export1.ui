@@ -1,0 +1,17 @@
+#MP ;HeaderSection (filename.c, dependency.mak)
+#MP Macro HeaderSection
+#MP For n=0,1
+#MP If n==0
+#MP Export (0) #2# ;create a new file
+#MP ;switch output to the dependency file, render comment line
+#MP ;and the target (e.g., mysource.c) with the line continuation symbol
+#--------------------------------
+#mp%s#1# : \
+#MP Else ;n==1; notice the empty line below to compensate for last "\"
+#MP ;wrap up the dependency file
+
+#--------------------------------
+#MP Export (1) #1# ;back to source file, appending to the previous
+#MP Endif
+#MP Endm
+

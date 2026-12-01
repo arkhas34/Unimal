@@ -1,0 +1,18 @@
+#MP x = Usin(0)
+x=#mp%dx
+
+#MP x = Ustrlen()
+x=#mp%dx
+
+#MP x = Usin()
+x=#mp%dx
+
+#MP x = -50000*50000
+x=#mp%dx, expected -2147483648
+
+#MP x = (-2147483647-1)/-1
+x=#mp%dx, expected 2147483647
+
+#MP x = 1<<(-2147483647-1)
+x=#mp%dx, expected 0
+

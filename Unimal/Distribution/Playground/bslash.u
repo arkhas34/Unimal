@@ -1,0 +1,7 @@
+#MP Macro bslash
+#mp%s#1# #mp%s#2#
+#MP Endm
+
+#MP Expand bslash(#@/#, #@\#) ;#)
+
+#MP Expand bslash(#@\#, #@/#)

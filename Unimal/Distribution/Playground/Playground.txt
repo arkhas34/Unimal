@@ -1,0 +1,69 @@
+1. Export.u
+	Simple app demonstrating export to sdtout to dependency.mak.
+	Hints to an app generating header dependencies.
+
+2. Exporti.u Export.ui Export1.ui
+	Same as previous, but also demonstrates nested include files.
+	Fails (include depth) on the reduced version
+
+3. Narg.u
+	Simple example demonstrating the use of the number of macro
+	arguments.
+
+4. Float.u
+	Simple example of static initialization of a floating-point
+	array with exp(-I*I/50). Fails (unknown function) on
+	reduced version; change Uexp to Usin to get a feeling.
+
+5. Undef.u
+	Simple example demonstrating use of the Undef operator.
+	Also demonstrates that a formal argument can be used
+	as Undef argument. 
+	Fails (unimplemented operator) on reduced version.
+	
+6. CompressedLookup.u
+	Advanced application demonstrating automatic generation
+	of compressed lookup table (same as in the documentation).
+	Fails (number of macros) on reduced version.
+	
+7. Hello.u
+	Simple example of (silly) code generation; demonstrates
+	composite names and the For loop.
+	
+8. Chop.u
+	Not a complex application example demonstrating chopping
+	leading and trailing zeros from a statically initialized
+	lookup table.
+
+9. Strings.u
+	A demonstration of using string macro arguments to preform
+	compact static initialization of sparse tables. Fails 
+	(block nesting level) on reduced version.
+
+10. Ifelse.u
+	Simple example of statically tabulated function.
+
+11. SimpleLookup.u
+	Manual generation of a constant lookup table at compile time.
+
+12. Remainder.u
+	A sample application on tabulated remainders (as in the app
+	note).
+
+13. Indirect.u
+	Similar tabulated function as in float.u, but demonstrates that
+	(i) the function name can be passed as a macro argument
+	(ii) the macro name can be reused as a parameter name.
+
+14. Indirect2.u
+	Simple example demonstrating that a nested macro name can be
+	passed as an actual argument, either as a string argument, or
+	a numeric expression to generate a composite name. It also
+	demonstrates that if a requested macro doesn't exist, an error
+	message is produced.
+
+15. 66000name.u 
+	A simple test of the correct working of names hash.
+
+16. 100include.u
+	A simple test of many include files.

@@ -1,0 +1,3 @@
+;-fopt1.txt
+-Nbar=2007
+-Sbar=Hello, world  ;;;

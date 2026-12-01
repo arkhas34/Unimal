@@ -1,0 +1,10 @@
+#MP If !Defined ( depth{NUM}  )
+#MP     Set depth = 0
+#MP Endif
+#MP If depth < 100
+depth = #mp%ddepth
+#MP     Set depth = depth + 1
+#MP     Include #@100include.u#
+#MP Else
+Reached depth #mp%ddepth
+#MP Endif

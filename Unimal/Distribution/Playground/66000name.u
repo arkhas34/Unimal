@@ -1,0 +1,7 @@
+#MP For i=0,66000
+#MP    Set var%di=-i
+#MP Endfor
+#MP For i=0,66000
+#mp%dvar%di
+#MP Undef var%di
+#MP Endfor
