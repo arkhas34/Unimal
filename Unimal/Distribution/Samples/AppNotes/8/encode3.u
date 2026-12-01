@@ -1,0 +1,36 @@
+#MP Include "st.inc"
+#MP
+#MP Macro PrettyPrintStringAsHex ;(encoded-string, bytes-per-line)
+#MP Set line 0
+#MP Repeat
+#MP     Setstr line = ""
+#MP     index = line*#2#
+#MP     For b = 0, #2#-1
+#MP         ix = index + b
+#MP         Setstr let = {uSubstr, #1#, ix, ix+1}
+#MP         If Ustrlen(let) == 0
+#MP             b = #2# ;break the loop
+#MP         Else
+#MP             let = LETTER_%slet
+#MP             Setstr line = line + "0x" + {%02xlet} + ","
+#MP         Endif
+#MP     Endfor
+    /*[#mp%03uindex]*/ #mp%sline
+#MP     Set line line+1
+#MP While Ustrlen(let) != 0
+#MP Endm
+#MP
+#MP Macro EncodeString
+#MP Setstr result = ""
+#MP For i=0, Ustrlen(#1#)-1
+#MP   Setstr t = {uSubstr,#1#,i,i+1} ;`character' #i of original string
+#MP   Setstr result = result + [LETTER_%st]
+#MP Endfor
+#MP Endm
+#MP ;------------ test -------------
+const unsigned char two[]=
+{
+#MP Setstr S _sqroot_ "4 = 2. There is no limit to the power of math!"
+#MP EncodeString(S)
+#MP PrettyPrintStringAsHex(result, 10)
+};

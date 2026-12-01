@@ -1,0 +1,16 @@
+
+
+Argument #0 is constant
+        Numeric value: 5
+Argument #1 is NOT constant; its name is Args
+        Numeric value: 2006 (0x000007D6)
+        String value: abcd
+        It is a defined macro
+Argument #2 is constant
+        Numeric value: 2006
+Argument #3 is constant
+        String value: Args
+Argument #4 is constant
+        Numeric value: 1
+Argument #5 is constant
+        String value: dcba

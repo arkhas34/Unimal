@@ -1,0 +1,5 @@
+#MP Setstr s = {uJoin, "This", "made", "my", "day"}
+[#mp%ss]
+#MP Setstr uJoin = " "
+#MP Setstr s = {uJoin, "This", "made", "my", "day"}
+[#mp%ss]

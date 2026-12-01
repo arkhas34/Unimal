@@ -1,0 +1,34 @@
+#MP Set x = Isconst(y)
+Isconst(y)=#mp%dx
+#MP Set x = Isconst(x+1)
+Isconst(x+1)=#mp%dx
+#MP Set x = Isconst(#@abcd#)
+#MP Setstr x = #@!@##$%^&#
+Isconst(#@abcd#)=#mp%dx
+#MP Macro IsConst ;(list)
+#MP     For i=1, #000#
+#MP         If Isconst(#i#)
+Parameter #mp%di is constant
+#MP             If Isconst(#i#{NUM})
+        (#mp%d#i#)
+#MP             Endif
+#MP             If Isconst(#i#{STR})
+        (#mp%s#i#)
+#MP             Endif
+#MP         Else
+Parameter #mp%di is NOT constant; its name is #mp%n#i#
+#MP         If Defined ( #i# {NUM} )
+Parameter #mp%di is a number #mp%d#i#
+#MP         Endif
+#MP         If Defined(#i#{STR})
+Parameter #mp%di is a string #mp%s#i#
+#MP         Endif
+#MP         Endif
+#MP     Endfor
+#MP Endm
+
+#MP Expand IsConst(1,2,3,x,(x),z, #@qwerty#)
+
+
+
+

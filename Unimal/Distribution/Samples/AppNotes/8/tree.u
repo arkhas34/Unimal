@@ -1,0 +1,26 @@
+#MP Include "st.inc"
+#MP Include "tree.inc"
+#MP
+#MP AddString("good")
+#MP AddString("mood")
+#MP AddString("bad")
+#MP AddString("fad")
+#MP AddString("good")
+const unsigned short name_index[#mp%dLindex] =
+{
+#MP For i=0, Lindex-1
+    [#mp%di] = #mp%dLINDEX_%di, //link to "#mp%sLINDEX_%di"
+#MP Endfor
+};
+
+const unsigned char tree_letters[#mp%dTindex] = {
+#MP For t=0, Tindex-1
+    [#mp%dt] = #mp%dNODELETTER_%dt, //letter "#mp%sNODELETTER_%dt"
+#MP Endfor
+};
+
+const unsigned short tree_parents[#mp%dTindex] = {
+#MP For t=0, Tindex-1
+    [#mp%dt] = #mp%dPARENT_%dt, //link to "#mp%sPARENT_%dt"
+#MP Endfor
+};

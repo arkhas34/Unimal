@@ -1,0 +1,30 @@
+const unsigned short name_index[5] =
+{
+    [0] = 3, //link to "good"
+    [1] = 4, //link to "mood"
+    [2] = 6, //link to "bad"
+    [3] = 7, //link to "fad"
+    [4] = 3, //link to "good"
+};
+
+const unsigned char tree_letters[8] = {
+    [0] = 100, //letter "d"
+    [1] = 111, //letter "o"
+    [2] = 111, //letter "o"
+    [3] = 103, //letter "g"
+    [4] = 109, //letter "m"
+    [5] = 97, //letter "a"
+    [6] = 98, //letter "b"
+    [7] = 102, //letter "f"
+};
+
+const unsigned short tree_parents[8] = {
+    [0] = 0, //link to ""
+    [1] = 0, //link to "d"
+    [2] = 1, //link to "od"
+    [3] = 2, //link to "ood"
+    [4] = 2, //link to "ood"
+    [5] = 0, //link to "d"
+    [6] = 5, //link to "ad"
+    [7] = 5, //link to "ad"
+};

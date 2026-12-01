@@ -1,0 +1,17 @@
+
+   NewRecord[0].FirstName = OldRecord.FirstName0;
+   NewRecord[1].FirstName = OldRecord.FirstName1;
+   NewRecord[2].FirstName = OldRecord.FirstName2;
+   NewRecord[3].FirstName = OldRecord.FirstName3;
+   NewRecord[0].LastName = OldRecord.LastName0;
+   NewRecord[1].LastName = OldRecord.LastName1;
+   NewRecord[2].LastName = OldRecord.LastName2;
+   NewRecord[3].LastName = OldRecord.LastName3;
+   NewRecord[0].StreetAddr = OldRecord.StreetAddr0;
+   NewRecord[1].StreetAddr = OldRecord.StreetAddr1;
+   NewRecord[2].StreetAddr = OldRecord.StreetAddr2;
+   NewRecord[3].StreetAddr = OldRecord.StreetAddr3;
+   NewRecord[0].StateZip = OldRecord.StateZip0;
+   NewRecord[1].StateZip = OldRecord.StateZip1;
+   NewRecord[2].StateZip = OldRecord.StateZip2;
+   NewRecord[3].StateZip = OldRecord.StateZip3;

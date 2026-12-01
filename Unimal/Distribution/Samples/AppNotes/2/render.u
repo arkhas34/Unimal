@@ -1,0 +1,13 @@
+#MPMacro render ;(format, number)
+#MP Export Push
+#MP Setstr cmd = {uJoin, "#mp", #1#, "#2#"}
+#MP Export (0) "temp"
+#mp%scmd
+#MP Export Pop
+#MP Include "temp"
+#MPEndm
+
+#MP Expand render("%d", 0x400)
+#MP Expand render("%08d", 0x400)
+#MP Expand render("%08x", 0x400)
+

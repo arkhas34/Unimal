@@ -1,0 +1,22 @@
+#MP Macro BeginData ;()
+#MP count = 0
+#MP Endm
+#MP Macro DefineData ;(string)
+#MP Setstr str%dcount = #1#
+#MP count = count+1
+#MP Endm
+#MP Macro EndData ;()
+#MP NumStrings = count
+#MP Undef count {NUM}
+#MP Endm
+
+#MP Expand BeginData()
+#MP Expand DefineData("foo")
+#MP Expand DefineData("bar")
+#MP Expand DefineData("baz")
+#MP Expand EndData()
+
+We enumerated #mp%dNumStrings strings:
+#MP For i=0, NumStrings-1
+#mp%di. "#mp%sstr%di"
+#MP Endfor

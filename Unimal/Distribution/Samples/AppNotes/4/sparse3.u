@@ -1,0 +1,30 @@
+#MP Macro SparseTableBegin ;(name, size)
+const unsigned #mp%n#1#[#mp%u#2#] = {
+#MP     tsize = #2# ;save the size
+#MP Endm
+#MP Macro DefineEntry ;(position, value)
+	#MP Set Entry%u#1# = #2#
+#MP Endm
+#MP Macro SparseTableEnd ;()
+   #MP For Index = 0, tsize-1
+	#MP Ifdef Entry%uIndex
+       #mp%uEntry%uIndex, /* Offset=#mp%uIndex */
+	#MP Else
+       0, /* dummy */
+	#MP Endif
+   #MP Endfor
+};
+#MP Endm
+
+#MP Expand SparseTableBegin(SparseTable, 32) ;(name, size)
+   #MP Expand DefineEntry(39, 1)	 ;value 1 at an out-of-range offset 39
+   #MP Expand DefineEntry(11, 2)	 ;value 2 at offset 11
+   #MP Expand DefineEntry(27, 4)	 ;value 4 at offset 27
+   #MP Expand DefineEntry(24, 3)	 ;value 3 at offset 24
+#MP Expand SparseTableEnd()
+
+unsigned myaccess(unsigned index)
+{
+	if(index>=32) return 0; /* don't care value */
+	return SparseTable[index];
+}

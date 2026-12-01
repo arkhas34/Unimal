@@ -1,0 +1,35 @@
+
+const unsigned SparseTable[32] = {
+	 0, /* dummy */
+	 0, /* dummy */
+	 0, /* dummy */
+	 0, /* dummy */
+	 0, /* dummy */
+	 0, /* dummy */
+	 0, /* dummy */
+	 0, /* dummy */
+	 0, /* dummy */
+	 1, /* Offset=9 */
+	 0, /* dummy */
+	 2, /* Offset=11 */
+	 0, /* dummy */
+	 0, /* dummy */
+	 0, /* dummy */
+	 0, /* dummy */
+	 0, /* dummy */
+	 0, /* dummy */
+	 0, /* dummy */
+	 0, /* dummy */
+	 0, /* dummy */
+	 0, /* dummy */
+	 0, /* dummy */
+	 0, /* dummy */
+	 3, /* Offset=24 */
+	 0, /* dummy */
+	 0, /* dummy */
+	 4, /* Offset=27 */
+	 0, /* dummy */
+	 0, /* dummy */
+	 0, /* dummy */
+	 0, /* dummy */
+};

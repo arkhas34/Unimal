@@ -1,0 +1,22 @@
+#MP Include "st.inc"
+#MP Include "super.inc"
+#MP BeginNames
+#MP AddString("stuff")
+#MP AddString("foo")
+#MP AddString("bar")
+#MP AddString("foobar")
+#MP AddString("baroque")
+#MP AddString("queue")
+#MP AddString("garb")
+#MP AddString("stuff")
+#MP
+#MP RemoveFluff
+#MP ComputeAllOverlaps
+#MP GreedyMerge
+#MP For i=0,MaxIndex-1
+#MP     Ifdef STR_%ui
+STR_#mp%ui is "#mp%sSTR_%ui"
+#MP     Else
+STR_#mp%ui is no longer defined
+#MP     Endif
+#MP Endfor

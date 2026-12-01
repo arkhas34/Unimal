@@ -1,0 +1,33 @@
+#MP;calculate the bucket size 
+#MP Macro Log2 ;(divisor)
+#MP For n = 0, 32 ;any large enough number
+#MP  M = 1<<n
+#MP  If 2*M>#1#
+#MP 	Set exponent=n
+#MP 	n=2000 ;break the loop
+#MP  Endif
+#MP Endfor
+#MP Endm
+
+#MP Macro TableInit ;(size, N, M)
+#MP For n = 1, #1#
+#MP  Set Temp = ((n*#3#-1)/#2#)*#2#
+  #mp%uTemp,
+#MP Endfor
+#MP Endm
+
+#MP Set N=20 ;constant divisor
+
+/* generate the remainder function (most importantly, the table) */
+#MP Expand Log2(N)
+int remainder#mp%uN(unsigned char x)
+{
+    static const unsigned char bucket#mp%uN[] = {
+    #MP Expand TableInit(256/M, N, M)
+    };
+  int remainder;
+  remainder = (signed)x - bucket#mp%uN[x>>#mp%uexponent];
+  if(remainder<0) remainder += #mp%uN;
+  return remainder;
+}
+

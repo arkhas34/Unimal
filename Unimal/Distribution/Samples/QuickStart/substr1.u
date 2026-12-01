@@ -1,0 +1,18 @@
+#MP Setstr s = {uSubstr, "abcdefgh", 1, 100}
+[#mp%ss]
+#MP Setstr s = {uSubstr, "abcdefgh", 100, 1}
+[#mp%ss]
+#MP Setstr s = {uSubstr, "abcdefgh", 1, 7}
+[#mp%ss]
+#MP Setstr s = {uSubstr, "abcdefgh", 7, 1}
+[#mp%ss]
+#MP Setstr s = {uSubstr, "abcdefgh", 100, 200}
+[#mp%ss]
+#MP Setstr s = {uSubstr, "abcdefgh", 200, 100}
+[#mp%ss]
+#MP Setstr s = {uSubstr, "abcdefgh", -4, 4}
+[#mp%ss]
+#MP Setstr s = {uSubstr, "abcdefgh", 4, -4}
+[#mp%ss]
+#MP Setstr s = {uSubstr, "abcdefgh", 4, 4}
+[#mp%ss]

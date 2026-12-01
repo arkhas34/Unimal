@@ -1,0 +1,122 @@
+#MP Macro Minimum ; (new_entry, running_min)
+	#MP Ifdef #2#
+		#MP If #1#<#2#
+			#MP #2# = #1# ;Set to current minimum
+		#MP Endif
+	#MP Else
+		#MP ;Minimum of one element equals to that element
+		#MP #2# = #1#	
+	#MP Endif
+#MP Endm
+#MP Macro Maximum ;(new_entry, running_max)
+	#MP Ifdef #2#
+		#MP If #1#>#2#
+			#MP #2# = #1# ;Set to current maximum
+		#MP Endif
+	#MP Else
+		#MP ;Maximum of one element equals to that element
+		#MP #2# = #1#	
+	#MP Endif
+#MP Endm
+
+#MP Macro ObjectTableBegin ;(name)
+#MP For pass=0,1
+#MP     count = 0
+#MP     If pass == 0
+const unsigned LookupTable[] = {
+#MP     Endif
+#MP     If pass == 1
+const struct values_t {
+    unsigned index;
+    unsigned value;
+} values[] = {
+#MP     Endif
+#MP Endm
+
+#MP Macro DefineEntry ;(index, ob_name)
+#MP     q = #1#/divisor
+#MP     r = #1#% divisor
+#MP     If pass == 0
+    #MP     Expand Maximum(q, max_q)
+    #MP     Expand Minimum(q, min_q)
+    #MP     Expand Maximum(r, max_r_%uq)
+    #MP     Expand Minimum(r, min_r_%uq)
+    #MP     Entry%u#1# = count
+#MP     Endif
+#MP     If pass == 1
+    {#mp%u#1#, #mp%n#2#},
+#MP     Endif
+#MP     count = count+1
+#MP Endm
+
+#MP Macro ObjectTableEnd ;()
+#MP     If pass == 0
+#MP         Expand FillLookupTable()
+#MP     Endif ;pass
+};
+#MP Endfor
+#MP Endm
+
+#MP Macro FillLookupTable ;() - works with predefined names
+#MP     curr_base = max_q - min_q + 1
+#MP     For q = min_q, max_q
+#MP         Ifdef min_r_%uq
+#MP             base_%uq = curr_base - min_r_%uq
+#MP             curr_base = base_%uq + max_r_%uq + 1
+    #mp%ubase_%uq, /* base index for q=#mp%uq */
+#MP         Else
+    0, /* dummy */
+#MP         Endif
+#MP     Endfor
+    /* end of (primary) lookup table */
+
+#MP     For q = min_q, max_q
+#MP         Ifdef min_r_%uq
+    /* begin index table for quotient #mp%uq */
+#MP             For r = min_r_%uq, max_r_%uq
+#MP                 Index = q*divisor + r ;recover index
+#MP	                Ifdef Entry%uIndex
+    #mp%uEntry%uIndex, /* q=#mp%uq r=#mp%ur */
+#MP	                Else
+    0, /* dummy */
+#MP	                Endif
+#MP            Endfor
+    /* end index table for quotient #mp%uq */
+#MP         Endif
+#MP     Endfor
+#MP     TableSize = curr_base
+#MP Endm
+
+#MPSet divisor = 4
+#MP Expand ObjectTableBegin(ObjectTable) ;(name)
+   #MP Expand DefineEntry(9, Ob1)	 ;Ob1 with index 9
+   #MP Expand DefineEntry(11, Ob2)	 ;Ob2 with index 11
+   #MP Expand DefineEntry(27, Ob4)	 ;Ob4 with index 27
+   #MP Expand DefineEntry(24, Ob3)	 ;Ob3 with index 24
+#MP Expand ObjectTableEnd()
+
+unsigned myaccess(unsigned index)
+{
+    unsigned Object; //reference to the object in values table
+    unsigned ObIndex; //index to the object reference 
+    unsigned base; //base index of the secondary sub-table
+    unsigned quotient = index/#mp%udivisor;
+    unsigned remainder = index%#mp%udivisor;
+
+    quotient = quotient-#mp%umin_q; //back by leading 0's in quotients
+    if(quotient>=#mp%uTableSize) {
+        return 0; /* index out of range */
+    }
+    base = LookupTable[quotient]; //start of sub-table
+    ObIndex = base+remainder; //object reference index
+    if(ObIndex>=#mp%uTableSize) {
+        return 0; /* index out of range */
+    }
+    Object = LookupTable[base+remainder]; //object reference
+    if(Object>=#mp%ucount) return 0; //out of range
+    if(values[Object].index != index) {
+        return 0; //check failed
+    }
+    return Object + 1; //1-based index
+}
+

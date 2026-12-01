@@ -1,0 +1,183 @@
+#MP Macro Minimum ; (new_entry, running_min)
+	#MP Ifdef #2#
+		#MP If #1#<#2#
+			#MP #2# = #1# ;Set to current minimum
+		#MP Endif
+	#MP Else
+		#MP ;Minimum of one element equals to that element
+		#MP #2# = #1#	
+	#MP Endif
+#MP Endm
+#MP Macro Maximum ;(new_entry, running_max)
+	#MP Ifdef #2#
+		#MP If #1#>#2#
+			#MP #2# = #1# ;Set to current maximum
+		#MP Endif
+	#MP Else
+		#MP ;Maximum of one element equals to that element
+		#MP #2# = #1#	
+	#MP Endif
+#MP Endm
+
+#MP Macro ObjectTableBegin ;(name)
+#MP For pass=0,1
+#MP     count = 0
+#MP     If pass == 0
+const unsigned LookupTable[] = {
+#MP     Endif
+#MP     If pass == 1
+const struct values_t {
+    unsigned index;
+    unsigned value;
+} values[] = {
+#MP     Endif
+#MP Endm
+
+#MP Macro DefineEntry ;(index, ob_name)
+#MP     q = #1#/divisor
+#MP     r = #1#% divisor
+#MP     If pass == 0
+    #MP     Expand Maximum(q, max_q)
+    #MP     Expand Minimum(q, min_q)
+    #MP     Expand Maximum(r, max_r_%uq)
+    #MP     Expand Minimum(r, min_r_%uq)
+    #MP     Entry%u#1# = count
+#MP     Endif
+#MP     If pass == 1
+    {#mp%u#1#, #mp%n#2#},
+#MP     Endif
+#MP     count = count+1
+#MP Endm
+
+#MP Macro ObjectTableEnd ;()
+#MP     If pass == 0
+#MP         Expand FillLookupTable()
+#MP         TableSize = curr_end + 1
+#MP     Endif ;pass
+};
+#MP Endfor
+#MP Endm
+
+#MP Macro FillLookupTable ;() - works with predefined names
+#MP     Expand ReservePrimaryPlaces()
+#MP
+#MP     For merge_pass = 0, 0
+#MP
+#MP         merged_now = 0 ;flag
+#MP         For q = min_q, max_q
+#MP             Ifdef min_r_%uq ;q-table is not merged yet
+#MP                 Expand DetectCollision()
+#MP                 If collision == 0 ;found mergeable sub-table
+#MP                     Expand MergeTable()
+#MP                     not_merged = not_merged-1
+#MP                     merged_now = 1 ;set the flag
+#MP                     q = max_q + 1 ;break the loop
+#MP                 Endif
+#MP             Endif
+#MP         Endfor
+#MP
+#MP         If not_merged > 0
+#MP             merge_pass = -1 ;force the loop continue
+#MP             ; If we didn't merge anything, increment curr_base
+#MP             If !merged_now
+#MP                 curr_base = curr_base + 1
+#MP             Endif
+#MP         Endif
+#MP
+#MP     Endfor ;merge_pass loop
+#MP
+#MP     Expand RenderLookupTable()
+#MP Endm
+
+#MP Macro RenderLookupTable ;()
+#MP     For temp = 0, curr_end
+#MP         Ifdef lt_%utemp
+    #mp%ult_%utemp, /* #mp%slt_%utemp */
+#MP             Undef lt_%utemp
+#MP         Else
+    0, /* dummy */
+#MP         Endif
+#MP     Endfor
+#MP Endm
+
+#MP Macro ReservePrimaryPlaces ;()
+#MP     not_merged = 0
+#MP     For q = min_q, max_q
+#MP         Ifdef min_r_%uq
+#MP             temp = q - min_q
+#MP             lt_%utemp = 2006 ;just define a placeholder
+#MP             not_merged = not_merged + 1
+#MP         Endif
+#MP     Endfor
+#MP
+#MP     curr_base = 1
+#MP     curr_end = max_q-min_q
+#MP Endm
+
+#MP Macro DetectCollision ;()
+#MP     collision = 0 ;no collision found yet
+#MP     For r = min_r_%uq, max_r_%uq
+#MP         Index = q*divisor + r
+#MP         Ifdef Entry%uIndex
+#MP             temp = curr_base + r - min_r_%uq
+#MP             Ifdef lt_%utemp ;collision?
+#MP                 collision = 1 ;mark a collision
+#MP                 r = max_r_%uq ;break the loop (for speed)
+#MP             Endif
+#MP         Endif
+#MP     Endfor
+#MP Endm
+
+#MP Macro MergeTable ;()
+#MP     For r = min_r_%uq, max_r_%uq
+#MP         Index = q*divisor + r
+#MP         Ifdef Entry%uIndex
+#MP             temp = curr_base + r - min_r_%uq
+#MP             lt_%utemp = Entry%uIndex
+#MP             Setstr lt_%utemp={uJoin,"q=",{%uq}," r=",{%ur}}
+#MP             Undef Entry%uIndex
+#MP         Endif
+#MP     Endfor
+#MP     temp = q - min_q
+#MP     ;index to secondary table replaces the placeholder:
+#MP     lt_%utemp = curr_base - min_r_%uq 
+#MP     Setstr lt_%utemp = {uJoin, "base index for q=", {%uq} }
+#MP
+#MP     Expand Maximum(curr_base+max_r_%uq-min_r_%uq, curr_end)
+#MP     Undef min_r_%uq
+#MP     Undef max_r_%uq
+#MP Endm
+
+#MPSet divisor = 4
+#MP Expand ObjectTableBegin(ObjectTable) ;(name)
+   #MP Expand DefineEntry(9, Ob1)	 ;Ob1 with index 9
+   #MP Expand DefineEntry(11, Ob2)	 ;Ob2 with index 11
+   #MP Expand DefineEntry(27, Ob4)	 ;Ob4 with index 27
+   #MP Expand DefineEntry(24, Ob3)	 ;Ob3 with index 24
+#MP Expand ObjectTableEnd()
+
+unsigned myaccess(unsigned index)
+{
+    unsigned Object; //reference to the object in values table
+    unsigned ObIndex; //index to the object reference 
+    unsigned base; //base index of the secondary sub-table
+    unsigned quotient = index/#mp%udivisor;
+    unsigned remainder = index%#mp%udivisor;
+
+    quotient = quotient-#mp%umin_q; //back by leading 0's in quotients
+    if(quotient>=#mp%uTableSize) {
+        return 0; /* index out of range */
+    }
+    base = LookupTable[quotient]; //start of sub-table
+    ObIndex = base+remainder; //object reference index
+    if(ObIndex>=#mp%uTableSize) {
+        return 0; /* index out of range */
+    }
+    Object = LookupTable[base+remainder]; //object reference
+    if(Object>=#mp%ucount) return 0; //out of range
+    if(values[Object].index != index) {
+        return 0; //check failed
+    }
+    return Object + 1; //1-based index
+}
+

@@ -1,0 +1,2 @@
+Example: Sharing a definition between C and Assembler
+Done exporting MYTHING to mything.inc and mything.h

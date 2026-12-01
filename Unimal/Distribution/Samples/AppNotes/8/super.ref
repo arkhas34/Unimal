@@ -1,0 +1,28 @@
+const unsigned char length[8] =
+{
+  [0] = 5U, //length of "stuff"
+  [1] = 3U, //length of "foo"
+  [2] = 3U, //length of "bar"
+  [3] = 6U, //length of "foobar"
+  [4] = 7U, //length of "baroque"
+  [5] = 5U, //length of "queue"
+  [6] = 4U, //length of "garb"
+  [7] = 5U, //length of "stuff"
+};
+const unsigned short index[8] =
+{
+  [0] = 0U, //index of "stuff"
+  [1] = 4U, //index of "foo"
+  [2] = 7U, //index of "bar"
+  [3] = 4U, //index of "foobar"
+  [4] = 7U, //index of "baroque"
+  [5] = 11U, //index of "queue"
+  [6] = 16U, //index of "garb"
+  [7] = 0U, //index of "stuff"
+};
+const unsigned char SuperString[] =
+{
+    /*[000]*/ 0x73,0x74,0x75,0x66,0x66,0x6f,0x6f,0x62,0x61,0x72,
+    /*[010]*/ 0x6f,0x71,0x75,0x65,0x75,0x65,0x67,0x61,0x72,0x62,
+    /*[020]*/ 
+};

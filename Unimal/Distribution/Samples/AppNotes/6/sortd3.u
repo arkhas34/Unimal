@@ -1,0 +1,79 @@
+#MP Macro RenderArray
+const int sorted[] = {
+#MP     For i=1, num_entries
+    MIN_#mp{%di}_#mp%dnum_entries, //(1)
+#MP     Endfor
+    SIZE_BIG
+};
+#MP Endm
+
+#MP Macro BeginData ;()
+#MP   pass = 1;
+#MP   For done = 0, 1
+#MP     count = 0;
+#MP Endm
+
+#MP Macro DefineEntry ;(size)
+#MP     prev_count = count
+#MP     count = count + 1 ;(1b) Count the current number of entries
+#MP     prev = pass - 1
+
+#MP     If pass == 1
+#define MATCHED_1_#mp%dcount 0
+#MP     Else
+#define MATCHED_#mp{%d pass}_#mp%dcount \
+    (MATCHED_#mp{%d prev}_#mp%dcount || \
+    (#mp%n#1#==MIN_#mp{%d prev}_#mp%dnum_entries))
+#MP     Endif
+#MP     If count == 1
+#define MIN_#mp{%dpass}_#mp%dcount \
+    ((MATCHED_#mp{%d pass}_#mp%dcount)?SIZE_BIG:#mp%n#1#)
+#MP     Else
+#define MIN_#mp{%dpass}_#mp%dcount \
+    ((MATCHED_#mp{%d pass}_#mp%dcount)?\
+    MIN_#mp{%dpass}_#mp%dprev_count\
+    :MIN(MIN_#mp{%dpass}_#mp%dprev_count, #mp%n#1#))
+#MP     Endif
+#MP Endm
+
+#MP Macro EndData ;()
+#MP     If pass == 1
+#MP         num_entries = count
+#MP     Endif
+#MP     If pass == num_entries
+#MP         done = 2;
+#MP         Expand RenderArray()
+#MP     Else
+#MP         pass = pass + 1
+#MP         done = 0
+
+#MP     Endif
+#MP   Endfor
+#MP Endm
+
+
+/* ------------ self-test -------------- */
+#include <stdio.h>
+
+#define MIN(a, b) (((a)<(b))?(a):(b))
+#define SIZE_BIG 999999
+#define SIZE_A sizeof(long)
+#define SIZE_B sizeof(short)
+#define SIZE_C sizeof(char[3])
+
+#MP Expand BeginData()
+#MP Expand DefineEntry(SIZE_A)
+#MP Expand DefineEntry(SIZE_B)
+#MP Expand DefineEntry(SIZE_C)
+#MP Expand EndData()
+
+int main()
+{
+    int i;
+    for(i=0; i<sizeof(sorted)/sizeof(sorted[0]); i++) {
+        printf("[%d]=%d\n", i+1, sorted[i]);
+    }
+    return 0;
+}
+
+

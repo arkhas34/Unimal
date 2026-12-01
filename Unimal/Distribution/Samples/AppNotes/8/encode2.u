@@ -1,0 +1,29 @@
+#MP Include "st.inc"
+#MP
+#MP Macro PrintStringAsHex ;(encoded-string)
+#MP For i=0,Ustrlen(#1#)-1
+#MP   Setstr letter = {uSubstr, #1#, i, i+1}
+#MP   letter = LETTER_%sletter
+  0x#mp%02xletter,
+#MP Endfor
+#MP Endm
+#MP
+#MP Macro EncodeString
+#MP Setstr result = ""
+#MP For i=0, Ustrlen(#1#)-1
+#MP   Setstr t = {uSubstr,#1#,i,i+1} ;`character' #i of original string
+#MP   Setstr result = result + [LETTER_%st]
+#MP Endfor
+#MP Endm
+#MP ;------------ test -------------
+const unsigned char one[]=
+{
+#MP EncodeString("ST7036")
+#MP PrintStringAsHex(result)
+};
+const unsigned char two[]=
+{
+#MP Setstr S _sqroot_ "4 = 2"
+#MP EncodeString(S)
+#MP PrintStringAsHex(result)
+};

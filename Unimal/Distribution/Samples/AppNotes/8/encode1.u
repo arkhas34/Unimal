@@ -1,0 +1,15 @@
+#MP  LETTER_S = 0x53
+#MP  LETTER_T = 0x54
+#MP  LETTER_0 = 0x30
+#MP  LETTER_3 = 0x33
+#MP  LETTER_6 = 0x36
+#MP  LETTER_7 = 0x37
+#MP
+#MP Setstr s = "ST7036"
+#MP Setstr result = ""
+#MP For i=0, Ustrlen(s)-1
+#MP   Setstr t = {uSubstr,s,i,i+1} ;`character' #i of original string
+#MP   Setstr result = result + [LETTER_%st]
+#MP Endfor
+s="#mp%ss"
+result="#mp%sresult"

@@ -1,0 +1,48 @@
+#MP Macro BeginArray ;(basename)
+#MP Setstr suffix0 = ".c"
+#MP Setstr suffix1 = ".h"
+#MP Export Push
+#MP For pass = 0,1
+#MP     Export (0) {uJoin, #1#, suffix%dpass}
+#MP     count = 0
+#MP If pass == 0
+ob_type #mp%s#1#[] = {
+#MP Endif
+#MP Endm
+
+#MP Macro ArrayEntry ;(index_name, object_name)
+#MP If pass == 0
+    #mp%s#2#,
+#MP Endif
+#MP If pass == 1
+#define #mp%s#1# #mp%dcount
+#MP Endif
+#MP count = count + 1
+#MP Endm
+
+#MP Macro EndArray ;()
+#MP     If pass == 0
+};
+#MP     Endif
+#MP     Undef suffix%dpass {STR}
+#MP Endfor
+#MP Undef count {NUM}
+#MP Export Pop
+#MP Endm
+
+#MP Expand BeginArray("foo")
+#MP Expand ArrayEntry("MYINDEX", "myObject")
+#MP Expand ArrayEntry("YOURINDEX", "yourObject")
+#MP Expand ArrayEntry("HISINDEX", "hisObject")
+#MP Expand ArrayEntry("HERINDEX", "herObject")
+#MP Expand EndArray()
+
+
+
+
+
+
+
+
+
+

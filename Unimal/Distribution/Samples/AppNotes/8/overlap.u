@@ -1,0 +1,29 @@
+#MP Include "st.inc"
+#MP Include "super.inc"
+#MP BeginNames
+#MP AddString("stuff")
+#MP AddString("foo")
+#MP AddString("bar")
+#MP AddString("foobar")
+#MP AddString("baroque")
+#MP AddString("queue")
+#MP AddString("garb")
+#MP AddString("stuff")
+#MP
+#MP RemoveFluff
+#MP
+#MP Undef ProcessOverlap {MAC}
+#MP Macro ProcessOverlap
+"#mp%sSTR_%uj" (#mp%umatchlen) "#mp%sSTR_%ui"
+#MP Endm
+#MP
+#MP For i=0, MaxIndex
+#MP   Setstr str2 = STR_%ui
+#MP   Setstr FirstLetter = {uSubstr, STR_%ui, 0, 1}
+#MP   For j=0, MaxIndex
+#MP     If i!=j
+#MP         Setstr str1 = STR_%uj
+#MP         ComputeOverlap[]
+#MP     Endif
+#MP   Endfor
+#MP Endfor

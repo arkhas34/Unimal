@@ -1,0 +1,354 @@
+
+
+
+
+/* ------------ self-test -------------- */
+#include <stdio.h>
+
+#define MIN(a, b) (((a)<(b))?(a):(b))
+#define SIZE_BIG 999999
+#define SIZE_A sizeof(long)
+#define SIZE_B sizeof(short)
+#define SIZE_C sizeof(char[12])
+#define SIZE_D sizeof(char[3])
+#define SIZE_E sizeof(char[6])
+#define SIZE_X 27
+#define SIZE_Y 27
+
+
+typedef char contrib_1_1[SIZE_Y];
+typedef contrib_1_1 typemin_1_1;
+
+typedef char contrib_1_2[SIZE_A];
+typedef char typemin_1_2
+    [MIN(sizeof(typemin_1_1), 
+    sizeof(contrib_1_2))];
+
+typedef char contrib_1_3[SIZE_B];
+typedef char typemin_1_3
+    [MIN(sizeof(typemin_1_2), 
+    sizeof(contrib_1_3))];
+
+typedef char contrib_1_4[SIZE_C];
+typedef char typemin_1_4
+    [MIN(sizeof(typemin_1_3), 
+    sizeof(contrib_1_4))];
+
+typedef char contrib_1_5[SIZE_D];
+typedef char typemin_1_5
+    [MIN(sizeof(typemin_1_4), 
+    sizeof(contrib_1_5))];
+
+typedef char contrib_1_6[SIZE_E];
+typedef char typemin_1_6
+    [MIN(sizeof(typemin_1_5), 
+    sizeof(contrib_1_6))];
+
+typedef char contrib_1_7[SIZE_X];
+typedef char typemin_1_7
+    [MIN(sizeof(typemin_1_6), 
+    sizeof(contrib_1_7))];
+
+typedef char contrib_2_1
+    [(sizeof(typemin_1_7)>=SIZE_Y)?
+    SIZE_BIG:SIZE_Y];
+typedef contrib_2_1 typemin_2_1;
+
+typedef char contrib_2_2
+    [(sizeof(typemin_1_7)>=SIZE_A)?
+    SIZE_BIG:SIZE_A];
+typedef char typemin_2_2
+    [MIN(sizeof(typemin_2_1), 
+    sizeof(contrib_2_2))];
+
+typedef char contrib_2_3
+    [(sizeof(typemin_1_7)>=SIZE_B)?
+    SIZE_BIG:SIZE_B];
+typedef char typemin_2_3
+    [MIN(sizeof(typemin_2_2), 
+    sizeof(contrib_2_3))];
+
+typedef char contrib_2_4
+    [(sizeof(typemin_1_7)>=SIZE_C)?
+    SIZE_BIG:SIZE_C];
+typedef char typemin_2_4
+    [MIN(sizeof(typemin_2_3), 
+    sizeof(contrib_2_4))];
+
+typedef char contrib_2_5
+    [(sizeof(typemin_1_7)>=SIZE_D)?
+    SIZE_BIG:SIZE_D];
+typedef char typemin_2_5
+    [MIN(sizeof(typemin_2_4), 
+    sizeof(contrib_2_5))];
+
+typedef char contrib_2_6
+    [(sizeof(typemin_1_7)>=SIZE_E)?
+    SIZE_BIG:SIZE_E];
+typedef char typemin_2_6
+    [MIN(sizeof(typemin_2_5), 
+    sizeof(contrib_2_6))];
+
+typedef char contrib_2_7
+    [(sizeof(typemin_1_7)>=SIZE_X)?
+    SIZE_BIG:SIZE_X];
+typedef char typemin_2_7
+    [MIN(sizeof(typemin_2_6), 
+    sizeof(contrib_2_7))];
+
+typedef char contrib_3_1
+    [(sizeof(typemin_2_7)>=SIZE_Y)?
+    SIZE_BIG:SIZE_Y];
+typedef contrib_3_1 typemin_3_1;
+
+typedef char contrib_3_2
+    [(sizeof(typemin_2_7)>=SIZE_A)?
+    SIZE_BIG:SIZE_A];
+typedef char typemin_3_2
+    [MIN(sizeof(typemin_3_1), 
+    sizeof(contrib_3_2))];
+
+typedef char contrib_3_3
+    [(sizeof(typemin_2_7)>=SIZE_B)?
+    SIZE_BIG:SIZE_B];
+typedef char typemin_3_3
+    [MIN(sizeof(typemin_3_2), 
+    sizeof(contrib_3_3))];
+
+typedef char contrib_3_4
+    [(sizeof(typemin_2_7)>=SIZE_C)?
+    SIZE_BIG:SIZE_C];
+typedef char typemin_3_4
+    [MIN(sizeof(typemin_3_3), 
+    sizeof(contrib_3_4))];
+
+typedef char contrib_3_5
+    [(sizeof(typemin_2_7)>=SIZE_D)?
+    SIZE_BIG:SIZE_D];
+typedef char typemin_3_5
+    [MIN(sizeof(typemin_3_4), 
+    sizeof(contrib_3_5))];
+
+typedef char contrib_3_6
+    [(sizeof(typemin_2_7)>=SIZE_E)?
+    SIZE_BIG:SIZE_E];
+typedef char typemin_3_6
+    [MIN(sizeof(typemin_3_5), 
+    sizeof(contrib_3_6))];
+
+typedef char contrib_3_7
+    [(sizeof(typemin_2_7)>=SIZE_X)?
+    SIZE_BIG:SIZE_X];
+typedef char typemin_3_7
+    [MIN(sizeof(typemin_3_6), 
+    sizeof(contrib_3_7))];
+
+typedef char contrib_4_1
+    [(sizeof(typemin_3_7)>=SIZE_Y)?
+    SIZE_BIG:SIZE_Y];
+typedef contrib_4_1 typemin_4_1;
+
+typedef char contrib_4_2
+    [(sizeof(typemin_3_7)>=SIZE_A)?
+    SIZE_BIG:SIZE_A];
+typedef char typemin_4_2
+    [MIN(sizeof(typemin_4_1), 
+    sizeof(contrib_4_2))];
+
+typedef char contrib_4_3
+    [(sizeof(typemin_3_7)>=SIZE_B)?
+    SIZE_BIG:SIZE_B];
+typedef char typemin_4_3
+    [MIN(sizeof(typemin_4_2), 
+    sizeof(contrib_4_3))];
+
+typedef char contrib_4_4
+    [(sizeof(typemin_3_7)>=SIZE_C)?
+    SIZE_BIG:SIZE_C];
+typedef char typemin_4_4
+    [MIN(sizeof(typemin_4_3), 
+    sizeof(contrib_4_4))];
+
+typedef char contrib_4_5
+    [(sizeof(typemin_3_7)>=SIZE_D)?
+    SIZE_BIG:SIZE_D];
+typedef char typemin_4_5
+    [MIN(sizeof(typemin_4_4), 
+    sizeof(contrib_4_5))];
+
+typedef char contrib_4_6
+    [(sizeof(typemin_3_7)>=SIZE_E)?
+    SIZE_BIG:SIZE_E];
+typedef char typemin_4_6
+    [MIN(sizeof(typemin_4_5), 
+    sizeof(contrib_4_6))];
+
+typedef char contrib_4_7
+    [(sizeof(typemin_3_7)>=SIZE_X)?
+    SIZE_BIG:SIZE_X];
+typedef char typemin_4_7
+    [MIN(sizeof(typemin_4_6), 
+    sizeof(contrib_4_7))];
+
+typedef char contrib_5_1
+    [(sizeof(typemin_4_7)>=SIZE_Y)?
+    SIZE_BIG:SIZE_Y];
+typedef contrib_5_1 typemin_5_1;
+
+typedef char contrib_5_2
+    [(sizeof(typemin_4_7)>=SIZE_A)?
+    SIZE_BIG:SIZE_A];
+typedef char typemin_5_2
+    [MIN(sizeof(typemin_5_1), 
+    sizeof(contrib_5_2))];
+
+typedef char contrib_5_3
+    [(sizeof(typemin_4_7)>=SIZE_B)?
+    SIZE_BIG:SIZE_B];
+typedef char typemin_5_3
+    [MIN(sizeof(typemin_5_2), 
+    sizeof(contrib_5_3))];
+
+typedef char contrib_5_4
+    [(sizeof(typemin_4_7)>=SIZE_C)?
+    SIZE_BIG:SIZE_C];
+typedef char typemin_5_4
+    [MIN(sizeof(typemin_5_3), 
+    sizeof(contrib_5_4))];
+
+typedef char contrib_5_5
+    [(sizeof(typemin_4_7)>=SIZE_D)?
+    SIZE_BIG:SIZE_D];
+typedef char typemin_5_5
+    [MIN(sizeof(typemin_5_4), 
+    sizeof(contrib_5_5))];
+
+typedef char contrib_5_6
+    [(sizeof(typemin_4_7)>=SIZE_E)?
+    SIZE_BIG:SIZE_E];
+typedef char typemin_5_6
+    [MIN(sizeof(typemin_5_5), 
+    sizeof(contrib_5_6))];
+
+typedef char contrib_5_7
+    [(sizeof(typemin_4_7)>=SIZE_X)?
+    SIZE_BIG:SIZE_X];
+typedef char typemin_5_7
+    [MIN(sizeof(typemin_5_6), 
+    sizeof(contrib_5_7))];
+
+typedef char contrib_6_1
+    [(sizeof(typemin_5_7)>=SIZE_Y)?
+    SIZE_BIG:SIZE_Y];
+typedef contrib_6_1 typemin_6_1;
+
+typedef char contrib_6_2
+    [(sizeof(typemin_5_7)>=SIZE_A)?
+    SIZE_BIG:SIZE_A];
+typedef char typemin_6_2
+    [MIN(sizeof(typemin_6_1), 
+    sizeof(contrib_6_2))];
+
+typedef char contrib_6_3
+    [(sizeof(typemin_5_7)>=SIZE_B)?
+    SIZE_BIG:SIZE_B];
+typedef char typemin_6_3
+    [MIN(sizeof(typemin_6_2), 
+    sizeof(contrib_6_3))];
+
+typedef char contrib_6_4
+    [(sizeof(typemin_5_7)>=SIZE_C)?
+    SIZE_BIG:SIZE_C];
+typedef char typemin_6_4
+    [MIN(sizeof(typemin_6_3), 
+    sizeof(contrib_6_4))];
+
+typedef char contrib_6_5
+    [(sizeof(typemin_5_7)>=SIZE_D)?
+    SIZE_BIG:SIZE_D];
+typedef char typemin_6_5
+    [MIN(sizeof(typemin_6_4), 
+    sizeof(contrib_6_5))];
+
+typedef char contrib_6_6
+    [(sizeof(typemin_5_7)>=SIZE_E)?
+    SIZE_BIG:SIZE_E];
+typedef char typemin_6_6
+    [MIN(sizeof(typemin_6_5), 
+    sizeof(contrib_6_6))];
+
+typedef char contrib_6_7
+    [(sizeof(typemin_5_7)>=SIZE_X)?
+    SIZE_BIG:SIZE_X];
+typedef char typemin_6_7
+    [MIN(sizeof(typemin_6_6), 
+    sizeof(contrib_6_7))];
+
+typedef char contrib_7_1
+    [(sizeof(typemin_6_7)>=SIZE_Y)?
+    SIZE_BIG:SIZE_Y];
+typedef contrib_7_1 typemin_7_1;
+
+typedef char contrib_7_2
+    [(sizeof(typemin_6_7)>=SIZE_A)?
+    SIZE_BIG:SIZE_A];
+typedef char typemin_7_2
+    [MIN(sizeof(typemin_7_1), 
+    sizeof(contrib_7_2))];
+
+typedef char contrib_7_3
+    [(sizeof(typemin_6_7)>=SIZE_B)?
+    SIZE_BIG:SIZE_B];
+typedef char typemin_7_3
+    [MIN(sizeof(typemin_7_2), 
+    sizeof(contrib_7_3))];
+
+typedef char contrib_7_4
+    [(sizeof(typemin_6_7)>=SIZE_C)?
+    SIZE_BIG:SIZE_C];
+typedef char typemin_7_4
+    [MIN(sizeof(typemin_7_3), 
+    sizeof(contrib_7_4))];
+
+typedef char contrib_7_5
+    [(sizeof(typemin_6_7)>=SIZE_D)?
+    SIZE_BIG:SIZE_D];
+typedef char typemin_7_5
+    [MIN(sizeof(typemin_7_4), 
+    sizeof(contrib_7_5))];
+
+typedef char contrib_7_6
+    [(sizeof(typemin_6_7)>=SIZE_E)?
+    SIZE_BIG:SIZE_E];
+typedef char typemin_7_6
+    [MIN(sizeof(typemin_7_5), 
+    sizeof(contrib_7_6))];
+
+typedef char contrib_7_7
+    [(sizeof(typemin_6_7)>=SIZE_X)?
+    SIZE_BIG:SIZE_X];
+typedef char typemin_7_7
+    [MIN(sizeof(typemin_7_6), 
+    sizeof(contrib_7_7))];
+const int sorted[] = {
+    sizeof(typemin_1_7), //(1)
+    sizeof(typemin_2_7), //(1)
+    sizeof(typemin_3_7), //(1)
+    sizeof(typemin_4_7), //(1)
+    sizeof(typemin_5_7), //(1)
+    sizeof(typemin_6_7), //(1)
+    sizeof(typemin_7_7), //(1)
+    SIZE_BIG
+};
+
+int main()
+{
+    int i;
+    for(i=0; i<sizeof(sorted)/sizeof(sorted[0]); i++) {
+        printf("[%d]=%d\n", i+1, sorted[i]);
+    }
+    return 0;
+}
+
+
+

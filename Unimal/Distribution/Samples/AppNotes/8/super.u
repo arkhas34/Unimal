@@ -1,0 +1,12 @@
+#MP Include "st.inc"
+#MP Include "super.inc"
+#MP BeginNames
+#MP AddString("stuff")
+#MP AddString("foo")
+#MP AddString("bar")
+#MP AddString("foobar")
+#MP AddString("baroque")
+#MP AddString("queue")
+#MP AddString("garb")
+#MP AddString("stuff")
+#MP EndNames

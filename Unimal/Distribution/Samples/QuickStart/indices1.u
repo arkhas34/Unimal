@@ -1,0 +1,18 @@
+#MP Include "indexgen.u"
+
+#MP Expand BeginArray("foo")
+#MP Expand ArrayEntry("MYINDEX", "myObject")
+#MP Expand ArrayEntry("YOURINDEX", "yourObject")
+#MP Expand ArrayEntry("HISINDEX", "hisObject")
+#MP Expand ArrayEntry("HERINDEX", "herObject")
+#MP Expand EndArray()
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,40 @@
+#MP Macro Maximum ;(new_entry, running_max)
+	#MP Ifdef #2#
+		#MP If #1#>#2#
+			#MP #2# = #1# ;Set to current minimum
+		#MP Endif
+	#MP Else
+		#MP ;Maximum of one element equals to that element
+		#MP #2# = #1#	
+	#MP Endif
+#MP Endm
+#MP Macro SparseTableBegin ;(name)
+const unsigned #mp%n#1#[] = {
+#MP Endm
+#MP Macro DefineEntry ;(position, value)
+	#MP Set Entry%u#1# = #2#
+    #MP Expand Maximum(#1#, max_index)
+#MP Endm
+#MP Macro SparseTableEnd ;()
+   #MP For Index = 0, max_index
+	#MP Ifdef Entry%uIndex
+       #mp%uEntry%uIndex, /* Offset=#mp%uIndex */
+	#MP Else
+       0, /* dummy */
+	#MP Endif
+   #MP Endfor
+};
+#MP Endm
+
+#MP Expand SparseTableBegin(SparseTable) ;(name)
+   #MP Expand DefineEntry(39, 1)	 ;value 1 at an out-of-range offset 39
+   #MP Expand DefineEntry(11, 2)	 ;value 2 at offset 11
+   #MP Expand DefineEntry(27, 4)	 ;value 4 at offset 27
+   #MP Expand DefineEntry(24, 3)	 ;value 3 at offset 24
+#MP Expand SparseTableEnd()
+
+unsigned myaccess(unsigned index)
+{
+	if(index>#mp%umax_index) return 0; /* don't care value */
+	return SparseTable[index];
+}

@@ -1,0 +1,15 @@
+#MP Include "st.inc"
+#MP Include "super.inc"
+#MP BeginNames
+#MP AddString("stuff")
+#MP AddString("foo")
+#MP AddString("bar")
+#MP AddString("foobar")
+#MP AddString("baroque")
+#MP AddString("queue")
+#MP AddString("garb")
+#MP AddString("stuff")
+#MP RemoveFluff
+#MP For i=0,MaxIndex
+[#mp%ui] #mp%sSTR_%ui
+#MP Endfor

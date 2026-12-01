@@ -1,0 +1,14 @@
+#MP Set Entry9 = 1	 ;value at offset 9
+#MP Set Entry11 = 2	 ;value at offset 11
+#MP Set Entry24 = 3	 ;value at offset 24
+#MP Set Entry27 = 4	 ;value at offset 27
+
+const unsigned SparseTable[32] = {
+#MP For Index = 0, 31
+	#MP Ifdef Entry%uIndex
+	 #mp%dEntry%uIndex, /* Offset=#mp%uIndex */
+	#MP Else
+	 0, /* dummy */
+	#MP Endif
+#MP Endfor
+};

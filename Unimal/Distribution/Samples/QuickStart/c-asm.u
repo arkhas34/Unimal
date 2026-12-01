@@ -1,0 +1,8 @@
+Example: Sharing a definition between C and Assembler
+#MP Set MYTHING = 17 ;MYTHING is a Unimal name
+#MP Export (0) "mything.h"
+#define MYTHING #mp%dMYTHING
+#MP Export (0) "mything.inc"
+MYTHING .equ #mp%dMYTHING
+#MP Export (0) ""
+Done exporting MYTHING to mything.inc and mything.h

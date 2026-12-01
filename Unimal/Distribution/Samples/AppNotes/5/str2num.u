@@ -1,0 +1,48 @@
+#MP xdigit_0 = 0
+#MP xdigit_1 = 1
+#MP xdigit_2 = 2
+#MP xdigit_3 = 3
+#MP xdigit_4 = 4
+#MP xdigit_5 = 5
+#MP xdigit_6 = 6
+#MP xdigit_7 = 7
+#MP xdigit_8 = 8
+#MP xdigit_9 = 9
+#MP xdigit_a = 10
+#MP xdigit_A = 10
+#MP xdigit_b = 11
+#MP xdigit_B = 11
+#MP xdigit_c = 12
+#MP xdigit_C = 12
+#MP xdigit_d = 13
+#MP xdigit_D = 13
+#MP xdigit_e = 14
+#MP xdigit_E = 14
+#MP xdigit_f = 15
+#MP xdigit_F = 15
+
+#MP Macro str2num ;(string)
+#MP result = 0
+#MP Setstr remaining_string = #1#
+#MP For pass=0,0
+#MP     Setstr digit_string = {uSubstr, remaining_string, 0, 1}
+#MP     result = 16*result + xdigit_%sdigit_string
+#MP     Setstr remaining_string = {uSubstr, remaining_string, 1, 1000}
+#MP     If Ustrlen(remaining_string) > 0
+#MP         pass = -1
+#MP     Endif
+#MP Endfor
+#MP Endm
+
+#MP Expand str2num("2006")
+#mp%xresult
+#MP Expand str2num("2006Ff")
+#mp%xresult
+#MP Expand str2num("2006G")
+#mp%xresult
+
+
+
+
+
+

@@ -1,0 +1,37 @@
+
+const unsigned SparseTable[] = {
+       0, /* dummy */
+       0, /* dummy */
+       0, /* dummy */
+       0, /* dummy */
+       0, /* dummy */
+       0, /* dummy */
+       0, /* dummy */
+       0, /* dummy */
+       0, /* dummy */
+       1, /* Offset=9 */
+       0, /* dummy */
+       0, /* dummy */
+       0, /* dummy */
+       0, /* dummy */
+       0, /* dummy */
+       0, /* dummy */
+       0, /* dummy */
+       0, /* dummy */
+       0, /* dummy */
+       0, /* dummy */
+       0, /* dummy */
+       0, /* dummy */
+       0, /* dummy */
+       0, /* dummy */
+       3, /* Offset=24 */
+       0, /* dummy */
+       0, /* dummy */
+       4, /* Offset=27 */
+};
+
+unsigned myaccess(unsigned index)
+{
+	if(index>27) return 0; /* don't care value */
+	return SparseTable[index];
+}

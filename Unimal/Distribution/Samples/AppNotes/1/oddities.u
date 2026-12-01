@@ -1,0 +1,12 @@
+#MP Setstr S=""
+#MP %sS=5 ;<empty name>=5
+#MP Setstr %sS="Hello, world!"
+
+#MPMacro dump ;(name)
+name[#mp%n#1#] value: num[#mp%d#1#] str[#mp%s#1#]
+#MPEndm
+
+#MPExpand dump(%sS)
+
+
+

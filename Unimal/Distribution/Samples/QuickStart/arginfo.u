@@ -1,0 +1,29 @@
+#MP Macro Args ;(list)
+#MP     For i=0, #0#
+#MP         If Isconst(#i#)
+Argument ##mp%di is constant
+#MP             If Isconst(#i#{NUM})
+        Numeric value: #mp%d#i#
+#MP             Endif
+#MP             If Isconst(#i#{STR})
+        String value: #mp%s#i#
+#MP             Endif
+#MP         Else
+Argument ##mp%di is NOT constant; its name is #mp%n#i#
+#MP             If Defined ( #i# {NUM} )
+        Numeric value: #mp%d#i# (0x#mp%08X#i#)
+#MP             Endif
+#MP             If Defined(#i#{STR})
+        String value: #mp%s#i#
+#MP             Endif
+#MP             If Defined(#i#{MAC})
+        It is a defined macro
+#MP             Endif
+#MP         Endif
+#MP     Endfor
+#MP Endm
+
+#MP Setstr Args = "abcd"
+#MP Args = 2006
+
+#MP Expand Args(Args, (Args), {Args}, !Defined(foo), {uSubstr, Args, Ustrlen(Args), 0})

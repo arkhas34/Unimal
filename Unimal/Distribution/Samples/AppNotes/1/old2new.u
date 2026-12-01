@@ -1,0 +1,10 @@
+#MP Macro Old2New ;(field_string, item_number) 
+ #MP For Count=0, #2#-1
+   NewRecord[#mp%dCount].#mp%s#1# = OldRecord.#mp%s#1##mp%dCount;
+ #MP Endfor
+#MP Endm
+
+#MP Expand Old2New(#@FirstName#, 4)
+#MP Expand Old2New(#@LastName#, 4)
+#MP Expand Old2New(#@StreetAddr#, 4)
+#MP Expand Old2New(#@StateZip#, 4)

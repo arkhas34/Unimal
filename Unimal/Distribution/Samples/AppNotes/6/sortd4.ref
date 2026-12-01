@@ -1,0 +1,148 @@
+
+
+
+
+
+/* ------------ self-test -------------- */
+#include <stdio.h>
+
+#define MIN(a, b) (((a)<(b))?(a):(b))
+#define SIZE_BIG 999999
+#define SIZE_A sizeof(long)
+#define SIZE_B sizeof(short)
+#define SIZE_C sizeof(char[3])
+#define SIZE_D sizeof(char[3])
+
+
+#define MATCHED_1_1 0
+#define MIN_1_1 \
+    ((MATCHED_1_1)?SIZE_BIG:SIZE_A)
+
+#define MATCHED_1_2 0
+#define MIN_1_2 \
+    ((MATCHED_1_2)?\
+    MIN_1_1\
+    :MIN(MIN_1_1, SIZE_B))
+
+#define MATCHED_1_3 0
+#define MIN_1_3 \
+    ((MATCHED_1_3)?\
+    MIN_1_2\
+    :MIN(MIN_1_2, SIZE_C))
+
+#define MATCHED_1_4 0
+#define MIN_1_4 \
+    ((MATCHED_1_4)?\
+    MIN_1_3\
+    :MIN(MIN_1_3, SIZE_D))
+
+
+#define MATCHED_2_1 \
+    (MATCHED_1_1 || \
+    (SIZE_A==MIN_1_4))
+#define MIN_2_1 \
+    ((MATCHED_2_1)?SIZE_BIG:SIZE_A)
+
+#define MATCHED_2_2 \
+    (MATCHED_1_2 || \
+    (SIZE_B==MIN_1_4))
+#define MIN_2_2 \
+    ((MATCHED_2_2)?\
+    MIN_2_1\
+    :MIN(MIN_2_1, SIZE_B))
+
+#define MATCHED_2_3 \
+    (MATCHED_1_3 || \
+    (SIZE_C==MIN_1_4))
+#define MIN_2_3 \
+    ((MATCHED_2_3)?\
+    MIN_2_2\
+    :MIN(MIN_2_2, SIZE_C))
+
+#define MATCHED_2_4 \
+    (MATCHED_1_4 || \
+    (SIZE_D==MIN_1_4))
+#define MIN_2_4 \
+    ((MATCHED_2_4)?\
+    MIN_2_3\
+    :MIN(MIN_2_3, SIZE_D))
+
+
+#define MATCHED_3_1 \
+    (MATCHED_2_1 || \
+    (SIZE_A==MIN_2_4))
+#define MIN_3_1 \
+    ((MATCHED_3_1)?SIZE_BIG:SIZE_A)
+
+#define MATCHED_3_2 \
+    (MATCHED_2_2 || \
+    (SIZE_B==MIN_2_4))
+#define MIN_3_2 \
+    ((MATCHED_3_2)?\
+    MIN_3_1\
+    :MIN(MIN_3_1, SIZE_B))
+
+#define MATCHED_3_3 \
+    (MATCHED_2_3 || \
+    (SIZE_C==MIN_2_4))
+#define MIN_3_3 \
+    ((MATCHED_3_3)?\
+    MIN_3_2\
+    :MIN(MIN_3_2, SIZE_C))
+
+#define MATCHED_3_4 \
+    (MATCHED_2_4 || \
+    (SIZE_D==MIN_2_4))
+#define MIN_3_4 \
+    ((MATCHED_3_4)?\
+    MIN_3_3\
+    :MIN(MIN_3_3, SIZE_D))
+
+
+#define MATCHED_4_1 \
+    (MATCHED_3_1 || \
+    (SIZE_A==MIN_3_4))
+#define MIN_4_1 \
+    ((MATCHED_4_1)?SIZE_BIG:SIZE_A)
+
+#define MATCHED_4_2 \
+    (MATCHED_3_2 || \
+    (SIZE_B==MIN_3_4))
+#define MIN_4_2 \
+    ((MATCHED_4_2)?\
+    MIN_4_1\
+    :MIN(MIN_4_1, SIZE_B))
+
+#define MATCHED_4_3 \
+    (MATCHED_3_3 || \
+    (SIZE_C==MIN_3_4))
+#define MIN_4_3 \
+    ((MATCHED_4_3)?\
+    MIN_4_2\
+    :MIN(MIN_4_2, SIZE_C))
+
+#define MATCHED_4_4 \
+    (MATCHED_3_4 || \
+    (SIZE_D==MIN_3_4))
+#define MIN_4_4 \
+    ((MATCHED_4_4)?\
+    MIN_4_3\
+    :MIN(MIN_4_3, SIZE_D))
+const int sorted[] = {
+    MIN_1_4, //(1)
+    MIN_2_4, //(1)
+    MIN_3_4, //(1)
+    MIN_4_4, //(1)
+    SIZE_BIG
+};
+
+int main()
+{
+    int i;
+    for(i=0; i<sizeof(sorted)/sizeof(sorted[0]); i++) {
+        printf("[%d]=%d\n", i+1, sorted[i]);
+    }
+    return 0;
+}
+
+
